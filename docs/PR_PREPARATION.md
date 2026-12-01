@@ -4,7 +4,8 @@
 
 PR #2 is merged at `37031aa`. The public-safe candidate is committed as `433e914`
 on `feat/public-entry-d009`, based on fetched `origin/main`, and pushed. Draft
-PR #3 is open; its Vercel preview check succeeded, while remote CI is pending.
+PR #3 is open; Node 22, production dependency, PostgreSQL and Vercel checks
+passed on `a09ec91`.
 Local tests pass: 89 unit/contract/HTTP tests, 12 real-DB integration scenarios,
 typecheck, static website build and whitespace check. Rendered responsive/task
 checks pass; full accessibility and formal PR review remain open. Independent
@@ -57,9 +58,9 @@ positive file/hunk allowlist; never `git add .` or `git clean` for this handoff.
 ## PR gate and body
 
 PR #2, which carried the preceding delivery increment, is merged. PR #3 is open
-as a draft; checks passed on code-bearing commit `433e914`, and its Vercel preview
-completed. A documentation-only follow-up will trigger a fresh check run. Full
-accessibility acceptance, formal review and explicit production deployment
+as a draft; checks passed on `a09ec91`, including the Vercel preview. Later
+changes are documentation-only. Full accessibility acceptance, formal review and
+explicit production deployment
 authority remain required before merge. No production deployment is authorized.
 
 Use product-focused names and factual authorship; do not invent contributors.

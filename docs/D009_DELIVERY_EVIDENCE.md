@@ -31,8 +31,8 @@
 PR #2 was merged to live main at 37031aa. The public-safe candidate is committed
 as 433e914 on feat/public-entry-d009 and pushed from fetched origin/main. Draft
 PR #3 is open; Node 22 tests, production dependency audit, PostgreSQL checks and
-Vercel preview passed on code commit 433e914. A documentation-only status follow-up
-will trigger fresh checks. No production deployment has occurred. The D008
+Vercel preview passed on status commit a09ec91. Later changes are
+documentation-only. No production deployment has occurred. The D008
 lifecycle/integration changes are included and verified above. Controlled
 GTM/regulatory/startup documents and the unrelated .gitignore edit remain
 uncommitted and outside the public allowlist. No production service or provider

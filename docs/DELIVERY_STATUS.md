@@ -6,8 +6,9 @@ Public delivery contract: [PRODUCT_PLAN.md](PRODUCT_PLAN.md).
 
 PR #2 is merged into `main` at `37031aa`. The public-safe candidate is committed
 as `433e914` on `feat/public-entry-d009` and pushed from fetched `origin/main`.
-Draft PR #3 targets `main`; remote checks are pending, and its Vercel preview
-check succeeded.
+Draft PR #3 targets `main`; Node 22, production dependency, PostgreSQL and
+Vercel checks passed on `a09ec91`. Subsequent changes are status-documentation
+only; formal review and acceptance remain open.
 
 - Added seven lifecycle regressions and expanded real-PostgreSQL coverage for HTTP
   application recreation, receipt replay/conflict, atomic record counts and
@@ -60,7 +61,7 @@ PostgreSQL CI fix are merged in PR #2. The D009/D008 candidate is in draft PR #3
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
 | Git staging | PR #2 merged; candidate committed as `433e914`, pushed, and tracked by draft PR #3 | `.gitignore` and controlled planning files remain excluded and uncommitted |
-| Remote PR CI | Draft PR #3 checks passed on code commit `433e914`; Vercel preview completed | A documentation-only status follow-up will trigger another check run |
+| Remote PR CI | Draft PR #3 checks passed on `a09ec91`, including Vercel preview | Subsequent local changes are status-documentation only; see PR #3 for live status |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
