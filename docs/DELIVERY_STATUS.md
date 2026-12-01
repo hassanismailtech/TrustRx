@@ -4,8 +4,10 @@ Public delivery contract: [PRODUCT_PLAN.md](PRODUCT_PLAN.md).
 
 ## Current local candidate — 2 December 2026
 
-PR #2 is merged into `main` at `37031aa`. The new work is preserved uncommitted on
-`feat/public-entry-d009`, based on the fetched live `origin/main`.
+PR #2 is merged into `main` at `37031aa`. The public-safe candidate is committed
+as `433e914` on `feat/public-entry-d009` and pushed from fetched `origin/main`.
+Draft PR #3 targets `main`; remote checks are pending, and its Vercel preview
+check succeeded.
 
 - Added seven lifecycle regressions and expanded real-PostgreSQL coverage for HTTP
   application recreation, receipt replay/conflict, atomic record counts and
@@ -22,18 +24,17 @@ PR #2 is merged into `main` at `37031aa`. The new work is preserved uncommitted 
 - Review corrected the homepage title and `/ai` title capitalization. Independent
   read-only review of the public-safe candidate found no significant issue;
   formal PR review is still required.
-- No remote branch or PR for this candidate has been created and no deployment
-  has been performed. The candidate changes Vercel production build/routing
-  configuration, so verify the hosting project's merge-triggered effects and
-  obtain separate deployment authority before merge. `.gitignore` and four
-  controlled planning documents remain outside the public allowlist.
+- No production deployment has occurred. The candidate changes Vercel
+  production build/routing configuration, so verify the hosting project's
+  merge-triggered effects and obtain separate deployment authority before merge.
+  `.gitignore` and four controlled planning documents remain outside the public
+  allowlist and uncommitted.
 
 Current [percentage tracker](PROGRESS.md) and machine-readable
 [requirement ledger](PROGRESS.json) cover 77 PRD requirements. The
 [commit/PR preparation record](PR_PREPARATION.md) separates completed artefacts,
-in-progress verification and planned work. The baseline, four incremental
-groups, delivery reconciliation, review fix and PostgreSQL CI fix are merged in
-PR #2. This local D009/D008 candidate is separate and uncommitted.
+in-progress verification and planned work. The baseline, four incremental groups, delivery reconciliation, review fix and
+PostgreSQL CI fix are merged in PR #2. The D009/D008 candidate is in draft PR #3.
 
 ## Written in this repository
 - Company website/docs/navigation in apps/web; console/report/review views in
@@ -58,25 +59,25 @@ PR #2. This local D009/D008 candidate is separate and uncommitted.
 | PostgreSQL integration | 12 passed, 0 failed/skipped | Fresh loopback-only synthetic cluster; includes D008 application recreation, receipt replay/conflict and sub-millisecond pagination |
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
-| Git staging | PR #2 merged to `main`; this candidate remains uncommitted on `feat/public-entry-d009` | `.gitignore` and controlled planning files remain excluded; stage an explicit public-safe allowlist |
-| Remote PR CI | PR #2 checks passed on its final code revision | No remote CI exists yet for this candidate; require fresh checks and independent review |
+| Git staging | PR #2 merged; candidate committed as `433e914`, pushed, and tracked by draft PR #3 | `.gitignore` and controlled planning files remain excluded and uncommitted |
+| Remote PR CI | Draft PR #3 checks passed on code commit `433e914`; Vercel preview completed | A documentation-only status follow-up will trigger another check run |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
 
-No production/cloud changes, live feed/channel/handoff, real health data, clinical
-result, partner agreement or external publication/contact occurred. Map/export
-states are not working adapters. Intelligence is a source catalogue/editorial
-plan, not a live feed. Current preview is temporary local development, not hosting
-or a promise of background operation.
+No production deployment, live feed/channel/handoff, real health data, clinical
+result, partner agreement or external publication/contact occurred. A Vercel
+preview was generated for draft PR #3. Map/export states are not working adapters.
+Intelligence is a source catalogue/editorial plan, not a live feed. The local
+preview is temporary and does not prove production hosting or background operation.
 
 ## Before promotion
 1. Complete contrast, screen-reader and product-taste acceptance.
 2. Review dependency licences/notices and the remaining low-severity advisory.
-3. Open a focused PR from the verified allowlist; obtain independent review and
-   required checks before merge.
+3. Complete formal independent review and required checks on draft PR #3 before
+   merge.
 4. Confirm the hosting/production side effect before any merge that can trigger
-   Vercel deployment. No deployment is authorized by this local build.
+   Vercel deployment. No production deployment is authorized.
 5. Reconcile legacy public routing with new apps. No deployed URL proves it
    contains this local candidate.
 

@@ -28,12 +28,15 @@
 - Wider 14-system comparison exists; fresh rendered captures of all 14 are not complete.
 
 ## Delivery and scope
-PR #2 was merged to live main at 37031aa. The new candidate is uncommitted on
-feat/public-entry-d009, based on fetched origin/main. No new PR, merge or
-deployment has occurred. The D008 lifecycle/integration changes are included in
-this candidate and were verified above. Controlled GTM/regulatory/startup
-documents and the unrelated .gitignore edit are excluded from the public
-allowlist. No cloud configuration, production service or provider was activated.
+PR #2 was merged to live main at 37031aa. The public-safe candidate is committed
+as 433e914 on feat/public-entry-d009 and pushed from fetched origin/main. Draft
+PR #3 is open; Node 22 tests, production dependency audit, PostgreSQL checks and
+Vercel preview passed on code commit 433e914. A documentation-only status follow-up
+will trigger fresh checks. No production deployment has occurred. The D008
+lifecycle/integration changes are included and verified above. Controlled
+GTM/regulatory/startup documents and the unrelated .gitignore edit remain
+uncommitted and outside the public allowlist. No production service or provider
+was activated.
 
 ## Percentage
 77/77 PRD requirements indexed (100% coverage); 43/77 partially started (55.8%).
@@ -41,8 +44,8 @@ allowlist. No cloud configuration, production service or provider was activated.
 This increment adds evidence to existing website/docs scope, without claiming acceptance closure.
 
 ## Next increment
-Complete independent review and full keyboard/accessibility acceptance, then open
-a focused PR. Obtain fresh competitor renders and tighten console visual/navigation
+Complete full keyboard/accessibility acceptance and formal PR review after the
+remote checks. Obtain fresh competitor renders and tighten console visual/navigation
 flow against the actual Lovable reference. Implement bounded AI evaluation and
 Lite/provider contracts separately from public-site explanations.
 Production promotion, partner ownership, validated reporting workflow and real-data operation remain open gates.

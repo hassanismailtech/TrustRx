@@ -14,7 +14,7 @@ or blanket authority.
 
 | Capability | Actual state/use | Scope and next-action boundary |
 |---|---|---|
-| Local Git | Fetch and branch creation succeeded; candidate still uncommitted | TrustRx only; stage an explicit allowlist and preserve unrelated local work |
+| Local Git | Fetch, allowlisted commit and branch push succeeded; draft PR #3 opened | TrustRx only; controlled/unrelated local files remain uncommitted |
 | GitHub CLI | PR #2 state and remote branch data read successfully | New PR/merge writes require passing review and acceptance gates |
 | PowerShell / Node.js / Python | Local reads, edits, compilation, tests and archive helpers | Project/permitted temporary files; no permission bypass |
 | npm / TypeScript | Existing locked dependencies used for passing tests and typecheck; no install performed in this batch | Full clean install/security scan not rerun here |
@@ -24,7 +24,7 @@ or blanket authority.
 | Primary-source web retrieval | Product and standards research | Public material; preserve provenance, rights and temporal limits |
 | Browser/design inspector | Static preview rendered at 1440/768/390; core demo controls exercised | Full contrast, screen-reader and taste acceptance still open |
 | Scoped review agents | Read-only implementation/security review | Selected diff only; no secrets, production access, deployment or outreach |
-| Vercel | Tools available; not used for deployment in this batch | Verify actual team/project/environment, costs, data boundary and rollback before use |
+| Vercel | PR #3 generated an automatic preview; no direct Vercel deployment/configuration API used | Preview only; verify production effects, costs, data boundary and rollback, and obtain separate authority before merge |
 | GCP | Candidate only; no project/account accessed | Justify services, project/region, cost and authority before activation |
 | SMS/USSD provider | Unselected; parser/protocol foundations only | Country, provisioning, callback security, price and processing contract first |
 | HealthMap | Public pages inspected; no API/licence established | Current rights/access decision before ingestion/redistribution |
