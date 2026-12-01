@@ -1,0 +1,33 @@
+# TrustRx sitemap and navigation contract
+Date: 1 December 2026. All development is in this repository; Lovable is reference.
+These are local routes, not evidence of production deployment.
+
+| Route | Job / state | Links onward |
+|---|---|---|
+| / | Company/product introduction | Platform, console, docs, intelligence, community |
+| /platform | Product/workflow boundaries | Console, requirements, architecture |
+| /intelligence | Source catalogue/editorial approach; no live feed | Primary sources and docs |
+| /developers | Repository and integration entry | GitHub, docs, setup |
+| /community | Contribution/practitioner/research entry | Contribution guide, contact, plan |
+| /download | Local evaluation/source; no supported-release claim | Quickstart and remote-source archive with branch caveat |
+| /docs | Curated public-safe Markdown reader | Website, console, section navigation |
+| /docs/source?file=... | Allowlisted text only; unknown/private file denied | Documentation reader |
+| /about | Mission and readiness | Product plan |
+| /contact | General enquiry and supplied socials | Mail/LinkedIn/X/Instagram; YouTube unresolved |
+| /privacy, /terms | Evaluation/data-use explanation | Company/footer; not production certification |
+| /console/ | Workspace shell; API requires session | Company website, docs and community |
+| /console/#overview | Role-specific overview; bounded queue counts | Submit or queue |
+| /console/#report | Structured synthetic submission/receipt | Overview or queue |
+| /console/#queue | Authorised review queue/composite cursor | Signal detail |
+| /console/#signal/{id} | Observation, decision and audit | Queue |
+| /console/#map | No connected geographic layer | Public-source context |
+| /console/#export | No enabled export adapter | Requirements |
+
+Hash routes are current browser-shell destinations, not separate applications.
+API paths are not public navigation pages. The public-only website explains how
+to start the connected evaluation; it must not imply an active private API.
+
+For route changes update this file, navigation/route tests and README together.
+Check current-route indicators, no orphan pages, keyboard/focus, narrow-screen
+reflow, safe unknown routes and a consistent route back to website/docs.
+Deployment redirects/canonical domains need a separate verified hosting decision.

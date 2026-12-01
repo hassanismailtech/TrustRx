@@ -1,0 +1,793 @@
+{
+  "date": "2026-12-01",
+  "definition": "Unweighted counts of the current 77 requirement statements. Started is not complete. Closure requires full stated acceptance evidence. Commercial/GTM/research work outside these IDs is not included.",
+  "requirements": 77,
+  "indexed": 77,
+  "implementationStarted": 43,
+  "acceptanceClosed": 0,
+  "released": 0,
+  "masterReleaseGates": {
+    "denominator": 5,
+    "closed": 0,
+    "labels": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "definition": "Closed master-programme release gates, not elapsed effort or document volume."
+  },
+  "items": [
+    {
+      "id": "WEB-01",
+      "priority": "E",
+      "requirement": "Explain reporting, review, trust and intelligence as connected product surfaces",
+      "acceptance": "Visitor can identify audience, current status and intended outcome without a pitch presentation",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "WEB-02",
+      "priority": "E",
+      "requirement": "Public demo uses isolated synthetic records",
+      "acceptance": "Persistent demo label; no route from demo credentials to restricted environment",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "WEB-03",
+      "priority": "E",
+      "requirement": "Publish actual downloads and versioned install instructions",
+      "acceptance": "Download checksum matches release; clean install completes synthetic walkthrough",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "WEB-04",
+      "priority": "E",
+      "requirement": "Link product, research, documentation, community and contact consistently",
+      "acceptance": "Navigation/link checker passes; canonical URLs documented",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "WEB-05",
+      "priority": "E",
+      "requirement": "Publish evidence/status labels and limitations",
+      "acceptance": "Integration and research statements link dated evidence or say proposed",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "WEB-06",
+      "priority": "E",
+      "requirement": "Accessible, responsive, restrained public design",
+      "acceptance": "Keyboard review, contrast checks and narrow-screen QA recorded",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "DOC-01",
+      "priority": "E",
+      "requirement": "Beginner and operator quickstarts are separate",
+      "acceptance": "New evaluator installs synthetic instance; operator finds backup/restore prerequisites",
+      "status": "implementation_started",
+      "evidence": "docs/EVALUATION_QUICKSTART.md",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "DOC-02",
+      "priority": "E",
+      "requirement": "Version API, config, adapter and migration docs with software",
+      "acceptance": "Supported-version matrix and compatibility checks accompany release",
+      "status": "implementation_started",
+      "evidence": "docs/EVALUATION_QUICKSTART.md",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "DOC-03",
+      "priority": "E",
+      "requirement": "Contribution, conduct, support and private security routes are explicit",
+      "acceptance": "Maintainer verifies routes; issue templates discourage restricted data",
+      "status": "implementation_started",
+      "evidence": "docs/EVALUATION_QUICKSTART.md",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "DOC-04",
+      "priority": "E",
+      "requirement": "Releases identify artefact, source revision, licence and known limits",
+      "acceptance": "Release manifest and checksums present; dependency notices reviewed",
+      "status": "implementation_started",
+      "evidence": "docs/EVALUATION_QUICKSTART.md",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "DOC-05",
+      "priority": "P",
+      "requirement": "Installation modes describe responsibility and isolation",
+      "acceptance": "Self-host/managed operator responsibilities accepted; no secure-production claim from quickstart alone",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "IAM-01",
+      "priority": "E",
+      "requirement": "Sessions and capabilities derive from server-side membership",
+      "acceptance": "Modified client role cannot expand access",
+      "status": "implementation_started",
+      "evidence": "apps/evaluation/server.cjs",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "IAM-02",
+      "priority": "E",
+      "requirement": "Enforce organisation, programme and record entitlement at every endpoint",
+      "acceptance": "Cross-tenant reads/writes/exports denied; direct IDs and background jobs covered",
+      "status": "implementation_started",
+      "evidence": "apps/evaluation/server.cjs",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "IAM-03",
+      "priority": "P",
+      "requirement": "Revocation, lost-phone handling and access review",
+      "acceptance": "Revoked credentials fail on next policy check; event audit retained safely",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/authorised-reporter-transport-resolver.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "IAM-04",
+      "priority": "P",
+      "requirement": "Privileged authentication and recovery resist takeover",
+      "acceptance": "Reviewer/admin authentication and recovery controls accepted by security owner",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "SIG-01",
+      "priority": "E",
+      "requirement": "Minimum structured submission with schema/ruleset version",
+      "acceptance": "Invalid, unknown and excessive fields rejected or quarantined according to contract",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/synthetic-web-ingress-factory.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SIG-02",
+      "priority": "E",
+      "requirement": "Bind authenticated reporter to permitted facility/programme",
+      "acceptance": "Request-supplied identity cannot impersonate another reporter",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/synthetic-web-ingress-factory.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SIG-03",
+      "priority": "E",
+      "requirement": "Atomic durable acceptance with audit/outbox",
+      "acceptance": "Crash before commit returns no false receipt; committed request survives restart",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SIG-04",
+      "priority": "E",
+      "requirement": "Idempotent submission and transport replay defence",
+      "acceptance": "Same key/same payload returns same result; changed payload conflicts; dedup scope tested",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SIG-05",
+      "priority": "E",
+      "requirement": "Receipt states acceptance only",
+      "acceptance": "UI/message does not imply clinical verification or delivery to authorities",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/synthetic-web-ingress-factory.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SIG-06",
+      "priority": "E",
+      "requirement": "Append corrections with revision linkage",
+      "acceptance": "Original remains reconstructable; concurrency conflict reported; new review needed where policy says",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "SIG-07",
+      "priority": "P",
+      "requirement": "Reporter feedback and safe follow-up route",
+      "acceptance": "Minimal receipt/status messages; no sensitive disease/location details on shared-device notification",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbound-receipt-service.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SMS-01",
+      "priority": "E",
+      "requirement": "Provider-neutral inbound adapter and synthetic simulator",
+      "acceptance": "Malformed, duplicated, reordered and unauthorised callbacks covered",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/provider-inbound-signal-intake.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SMS-02",
+      "priority": "E",
+      "requirement": "Track outbound receipt attempt and delivery separately",
+      "acceptance": "Provider acceptance, delivered, failed and unknown are distinct",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbound-receipt-service.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SMS-03",
+      "priority": "P",
+      "requirement": "Validate actual provider security/provisioning contract",
+      "acceptance": "Dated provider-specific verification, sender/shortcode approval and end-to-end test",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "SMS-04",
+      "priority": "P",
+      "requirement": "Parse explicit versioned message grammar with bounded correction prompt",
+      "acceptance": "Valid/invalid/multipart/encoding/length tests; no LLM required for structured grammar",
+      "status": "implementation_started",
+      "evidence": "src-ts/domain/reporting-protocol.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "USD-01",
+      "priority": "E",
+      "requirement": "Model USSD sessions and menu state server-side",
+      "acceptance": "Duplicate callbacks, timeout, resume policy and confirmation tested without real subscriber data",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "USD-02",
+      "priority": "P",
+      "requirement": "Commit USSD report only on explicit valid confirmation",
+      "acceptance": "Abandoned session creates no accepted report; replayed confirmation does not duplicate",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "USD-03",
+      "priority": "P",
+      "requirement": "Localise/test menus within measured network constraints",
+      "acceptance": "Partner-language comprehension and actual session/provider limits measured",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "CHN-01",
+      "priority": "P",
+      "requirement": "Channel fallback reflects available infrastructure",
+      "acceptance": "Document manual fallback; total outage not described as successful SMS/USSD submission",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "UI-01",
+      "priority": "E",
+      "requirement": "Preserve Lovable's overview, submit, map and export journeys",
+      "acceptance": "Route-by-route acceptance against source inventory and user tasks",
+      "status": "implementation_started",
+      "evidence": "apps/console/console.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "UI-02",
+      "priority": "E",
+      "requirement": "Replace mock contexts with typed query/mutation adapters",
+      "acceptance": "Production build cannot initialise synthetic records or select arbitrary role",
+      "status": "implementation_started",
+      "evidence": "apps/console/console.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "UI-03",
+      "priority": "E",
+      "requirement": "Show loading, empty, denied, offline, stale, partial and failed states",
+      "acceptance": "Each state has a test/demo fixture and useful recovery action",
+      "status": "implementation_started",
+      "evidence": "apps/console/console.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "UI-04",
+      "priority": "E",
+      "requirement": "Every card/chart states metric, time window and source",
+      "acceptance": "Metric reconciliation against API query, including zero vs missing distinction",
+      "status": "implementation_started",
+      "evidence": "apps/console/console.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "REV-01",
+      "priority": "E",
+      "requirement": "Work queue supports stable pagination, filters and authorised assignment",
+      "acceptance": "Tied timestamps cause no skipped items; filters/bookmarks preserve scope",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "REV-02",
+      "priority": "E",
+      "requirement": "Detail screen shows revisions, review history, provenance and handoff",
+      "acceptance": "Timeline order, actor scope and revision version checked",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "REV-03",
+      "priority": "E",
+      "requirement": "Review uses allowed transitions, reason and optimistic concurrency",
+      "acceptance": "Invalid/stale decisions fail without partial mutation",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "REV-04",
+      "priority": "P",
+      "requirement": "Priority is explained using approved rules/version",
+      "acceptance": "Fixtures reproduce rule result; no invented operational threshold",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "REV-05",
+      "priority": "P",
+      "requirement": "Overdue work notification has owner and escalation policy",
+      "acceptance": "Retry/quiet-hours/rate limits and reviewer coverage accepted",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "MAP-01",
+      "priority": "E",
+      "requirement": "Use licensed geometry and geographic IDs with precision metadata",
+      "acceptance": "Boundary/version/attribution recorded; ambiguous place not silently geocoded",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "MAP-02",
+      "priority": "E",
+      "requirement": "Public-source and private programme layers remain distinct",
+      "acceptance": "No private event appears in public map/cache/export; API enforcement tested",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "MAP-03",
+      "priority": "E",
+      "requirement": "Provide accessible list/table and uncertainty/source legend",
+      "acceptance": "Keyboard path and non-colour interpretation verified",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "MAP-04",
+      "priority": "P",
+      "requirement": "Apply approved disclosure controls to aggregation",
+      "acceptance": "Small-cell and differencing scenarios reviewed; suppression not hard-coded from an invented universal threshold",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "INT-01",
+      "priority": "E",
+      "requirement": "Produce canonical private-event integrity commitments",
+      "acceptance": "Deterministic vectors; forbidden envelope fields rejected; secrets remain private",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-handlers.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "INT-02",
+      "priority": "E",
+      "requirement": "Ledger outage does not erase accepted reports",
+      "acceptance": "Pending/retry/failed states visible; verification never implies clinical truth",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-handlers.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "INT-03",
+      "priority": "P",
+      "requirement": "Reconcile approved anchoring receipts and verifier behaviour",
+      "acceptance": "External reference persisted; unknown outcome does not cause unsafe repeat",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-handlers.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "EXP-01",
+      "priority": "E",
+      "requirement": "Export scope/fields enforced server-side",
+      "acceptance": "Modified client filters cannot widen scope; exported columns match entitlement",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EXP-02",
+      "priority": "E",
+      "requirement": "Preview and download correspond to one authorised snapshot",
+      "acceptance": "Snapshot ID, filter, revision and expiry recorded; expired link denied",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EXP-03",
+      "priority": "E",
+      "requirement": "CSV and structured exports handle hostile content",
+      "acceptance": "Formula injection, escaping, encoding and size-limit tests",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EXP-04",
+      "priority": "P",
+      "requirement": "FHIR/IDSR/SORMAS/DHIS2 labels require target-approved mapping",
+      "acceptance": "Profile/mapping validation and reconciliation evidence; no generic JSON compatibility claim",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "HND-01",
+      "priority": "E",
+      "requirement": "Separate dispatch, destination acceptance and acknowledgement",
+      "acceptance": "Timeout leaves unknown until reconciliation; manual resolution audited",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-handlers.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "HND-02",
+      "priority": "P",
+      "requirement": "External handoff has idempotency and responsible operator",
+      "acceptance": "Duplicate and ambiguous-outcome tests with partner sandbox/fake",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-handlers.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SRC-01",
+      "priority": "E",
+      "requirement": "Maintain source/rights/access/freshness register",
+      "acceptance": "Each enabled source has owner, canonical URL, retrieval date and reuse decision",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "SRC-02",
+      "priority": "E",
+      "requirement": "Preserve publication, event/period, retrieval and revision dates separately",
+      "acceptance": "Time-zone and epidemiological-week fixtures; no publication-date substitution for event onset",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "SRC-03",
+      "priority": "E",
+      "requirement": "Detect revised and conflicting reports",
+      "acceptance": "Prior version retained where permitted; material difference flagged for review",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "SRC-04",
+      "priority": "E",
+      "requirement": "Treat HealthMap as conditional source/partnership integration",
+      "acceptance": "No active ingestion until current terms/API/access and permitted uses verified",
+      "status": "implementation_started",
+      "evidence": "apps/web/public/site.js",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "EPI-01",
+      "priority": "E",
+      "requirement": "Briefings link claims to exact source passages/tables",
+      "acceptance": "Editor can reproduce every numeric claim and qualifier",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EPI-02",
+      "priority": "E",
+      "requirement": "Distinguish suspected/confirmed/deaths/cumulative/weekly counts",
+      "acceptance": "Incompatible definitions never combined into one unqualified total",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EPI-03",
+      "priority": "E",
+      "requirement": "Publish geography, period, uncertainty and coverage limits",
+      "acceptance": "No reports never implies no disease; source gap visible",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EPI-04",
+      "priority": "E",
+      "requirement": "Version public corrections and retractions",
+      "acceptance": "Original/revised wording, reason and timestamp preserved as appropriate",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EPI-05",
+      "priority": "E",
+      "requirement": "Separate external source observations from TrustRx interpretation",
+      "acceptance": "Labels and methodology reviewed; no official endorsement inferred",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "EPI-06",
+      "priority": "L",
+      "requirement": "Subscriptions and saved topics require consent and unsubscribe",
+      "acceptance": "Consent/withdrawal lifecycle and minimal subscriber data tested",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "RES-01",
+      "priority": "E",
+      "requirement": "Research page distinguishes proposal, simulation, implementation and field evaluation",
+      "acceptance": "Manuscript claims link method/data provenance; awards are not validation",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "RES-02",
+      "priority": "L",
+      "requirement": "Models have approved task, baseline, dataset rights and evaluation",
+      "acceptance": "Shadow evaluation and error review precede operational exposure",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "OPS-01",
+      "priority": "E",
+      "requirement": "Install API, worker, database and synthetic seed reproducibly",
+      "acceptance": "Fresh environment checklist and teardown; generated secrets not committed",
+      "status": "implementation_started",
+      "evidence": "apps/evaluation/database.cjs",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-02",
+      "priority": "E",
+      "requirement": "Migration applies against real supported database",
+      "acceptance": "Constraints, transitions and tenant policy tested with non-owner application role",
+      "status": "implementation_started",
+      "evidence": "src-ts/adapters/postgres-signal-repository.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-03",
+      "priority": "E",
+      "requirement": "Worker claims recover after crash without stale completion",
+      "acceptance": "Lease/fencing/concurrency and poison-job tests on real database",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/outbox-dispatcher.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-04",
+      "priority": "E",
+      "requirement": "Telemetry supports operator action without payload leakage",
+      "acceptance": "Redaction tests, safe correlation IDs, queue/lag/error dashboards",
+      "status": "implementation_started",
+      "evidence": "src-ts/services/operational-telemetry-service.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-05",
+      "priority": "E",
+      "requirement": "Readiness checks dependencies truthfully",
+      "acceptance": "Failure injection makes readiness fail appropriately; no secret detail in public health endpoint",
+      "status": "implementation_started",
+      "evidence": "src-ts/runtime/deployment-readiness.ts",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-06",
+      "priority": "P",
+      "requirement": "Backup, restore, upgrade and rollback are rehearsed",
+      "acceptance": "Recovery evidence against agreed RPO/RTO and migration compatibility",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "OPS-07",
+      "priority": "P",
+      "requirement": "Retention/deletion covers replicas, exports and backups",
+      "acceptance": "Data inventory and contractual retention approved; audit retention separately justified",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "OPS-08",
+      "priority": "P",
+      "requirement": "Incident and suspension controls exist",
+      "acceptance": "Named operator, stop conditions, contact path and practice exercise",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "OPS-09",
+      "priority": "E",
+      "requirement": "Dependencies, licences and release artefacts are traceable",
+      "acceptance": "SBOM/notices candidate, dependency scan and checksum evidence",
+      "status": "implementation_started",
+      "evidence": "package-lock.json",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "OPS-10",
+      "priority": "E",
+      "requirement": "Documentation and contracts ship with implementation",
+      "acceptance": "API/schema/docs compatibility gate and reviewed release notes",
+      "status": "implementation_started",
+      "evidence": "docs/IMPLEMENTATION_PLAN.md",
+      "acceptanceClosed": false,
+      "remaining": "Partial foundation only; complete acceptance and applicable integration/UI/security/operating evidence remain open."
+    },
+    {
+      "id": "AI-01",
+      "priority": "E",
+      "requirement": "Agent tools and input classifications are allowlisted",
+      "acceptance": "Public-source agent cannot read private reports or publish externally",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "AI-02",
+      "priority": "E",
+      "requirement": "AI outputs carry provenance, evaluation and review status",
+      "acceptance": "Unsupported claim and prompt-injection fixtures block promotion",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    },
+    {
+      "id": "AI-03",
+      "priority": "P",
+      "requirement": "Any restricted-data AI requires explicit approved purpose",
+      "acceptance": "No restricted input reaches model/vendor before approval and tested control",
+      "status": "specified_only",
+      "evidence": "docs/TECHNICAL_PRD.md",
+      "acceptanceClosed": false,
+      "remaining": "Implement and verify the requirement; specification alone is not delivery."
+    }
+  ]
+}

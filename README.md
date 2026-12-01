@@ -29,6 +29,37 @@ not belong on a public ledger.
 
 ## Repository guide
 
+Start with the [governing delivery contract](docs/PRODUCT_PLAN.md),
+[shared implementation authority](docs/IMPLEMENTATION_AUTHORITY.md),
+[current delivery status](docs/DELIVERY_STATUS.md), [sitemap](docs/SITEMAP.md),
+[tool/provider register](docs/TOOLS_AND_PLUGINS.md) and
+[security/accessibility evidence contract](docs/ASSURANCE.md).
+The [percentage tracker](docs/PROGRESS.md) defines its denominators;
+[PR preparation](docs/PR_PREPARATION.md) separates proposed commit groups from
+actual staging, commits and review readiness.
+The controlled master programme is the source-of-truth plan. Material choices
+have paired decision notes/assumptions indexed in [note.md](note.md) and
+[assumptions.md](assumptions.md).
+
+Current applications live in `apps/web` (company website), `apps/console`
+(operational interface), `apps/evaluation` (isolated synthetic runtime) and
+`apps/shared` (route/security support). Lovable is read-only reference material.
+Run `npm start` for the public-only local site; see the
+[evaluation quickstart](docs/EVALUATION_QUICKSTART.md) for the connected candidate
+and its actual prerequisites/limitations. Local code is not a production deployment.
+
+The [platform blueprint](docs/PLATFORM_BLUEPRINT.md) defines the proposed product
+family: public website, installable platform, Lovable-derived console, reporting
+channels, public intelligence, documentation and community. Read the
+[technical PRD](docs/TECHNICAL_PRD.md), [design](docs/DESIGN.md),
+[implementation plan](docs/IMPLEMENTATION_PLAN.md) and
+[AI operating model](docs/AI_OPERATING_MODEL.md) for the coordinated programme.
+The [engineering reset](docs/ENGINEERING_RESET.md) and
+[target system](docs/TARGET_SYSTEM.md) describe the backend workstream.
+Existing code reuse is subject to requirement-led comparison. Partner ownership
+and workflow validation remain open; public product work, synthetic engineering
+and discovery preparation proceed in parallel.
+
 - `public/` — public, static launch experience; no reporting form or health-data intake.
 - `src-ts/` — typed replacement-core contracts, domain rules and adapters.
 - `db/migrations/` — PostgreSQL private-store baseline; not yet applied to any database.
@@ -58,3 +89,8 @@ explicit owner approval.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the synthetic-only contribution and
+verification path, and [SECURITY.md](SECURITY.md) before reporting a security
+concern. [Ecosystem decisions](docs/ECOSYSTEM_DECISIONS.md) record the proposed
+build-versus-configure comparison and professionalisation priorities.
