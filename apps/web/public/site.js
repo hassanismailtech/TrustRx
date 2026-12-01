@@ -17,9 +17,11 @@ const pages = {
   '/terms': heading('Terms / Evaluation status','Know what you are evaluating.','TrustRx is pre-pilot software. The local workflow is for synthetic evaluation and development, not operational or clinical use.') + `<section class="section"><h2>Software and external content</h2><p>Repository software licensing is described in its LICENSE and dependency notices. Third-party data, publications, services and SDKs have their own rights and terms; public visibility does not grant unrestricted reuse.</p><h2>Operational boundaries</h2><p>The preview does not provide diagnosis, treatment, official outbreak confirmation, emergency reporting or a service-level guarantee. The company website, docs and console explain current and proposed capabilities separately.</p></section>`,
   '/docs': heading('Documentation','Understand the product.<br>Inspect the contracts.','Versioned planning and evaluation documentation from the TrustRx repository.') + `<div class="doc-layout"><nav class="doc-nav" aria-label="Documentation sections"></nav><article class="doc-body" aria-live="polite"><p class="loading">Loading documentation…</p></article></div>`,
 };
+Object.assign(pages, window.TRUSTRX_PRODUCT_PAGES || {});
 main.innerHTML = pages[location.pathname] || heading('Not found','That page is unavailable.','Return to the homepage or documentation.');
 document.querySelectorAll('.site-header nav a').forEach((a) => { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
-document.title = (location.pathname === '/' ? 'TrustRx — From signal to accountable action' : `${location.pathname.slice(1).replace(/^./, (c) => c.toUpperCase())} — TrustRx`);
+const routeTitle = location.pathname === '/ai' ? 'AI' : location.pathname.slice(1).replace(/^./, (c) => c.toUpperCase());
+document.title = (location.pathname === '/' ? 'TrustRx — Early signals. Earlier insight.' : `${routeTitle} — TrustRx`);
 
 // Deliberately small, DOM-only Markdown reader: source HTML is never executed.
 function renderMarkdown(text, target) {
@@ -44,15 +46,17 @@ function renderMarkdown(text, target) {
   }
 }
 if (location.pathname === '/docs') {
-  const docs = [['PRODUCT_PLAN.md', 'Governing delivery contract'], ['EVALUATION_QUICKSTART.md', 'Start the local evaluation'], ['PLATFORM_BLUEPRINT.md', 'Platform direction'], ['TECHNICAL_PRD.md', 'Technical requirements'], ['DESIGN.md', 'Design system and flows'], ['SITEMAP.md', 'Sitemap and navigation'], ['TOOLS_AND_PLUGINS.md', 'Tools and providers'], ['ASSURANCE.md', 'Security and accessibility'], ['IMPLEMENTATION_PLAN.md', 'Architecture and delivery'], ['AI_OPERATING_MODEL.md', 'AI and agent boundaries'], ['ECOSYSTEM_DECISIONS.md', 'Ecosystem decisions']];
+  const docs = [['PRODUCT_PLAN.md', 'Governing delivery contract'], ['EVALUATION_QUICKSTART.md', 'Start the local evaluation'], ['PLATFORM_BLUEPRINT.md', 'Platform direction'], ['TECHNICAL_PRD.md', 'Technical requirements'], ['DESIGN.md', 'Design system and flows'], ['SITEMAP.md', 'Sitemap and navigation'], ['TOOLS_AND_PLUGINS.md', 'Tools and providers'], ['ASSURANCE.md', 'Security and accessibility'], ['IMPLEMENTATION_PLAN.md', 'Architecture and delivery'], ['AI_OPERATING_MODEL.md', 'AI and agent boundaries'], ['ECOSYSTEM_DECISIONS.md', 'Ecosystem decisions'], ['AI_SURVEILLANCE_CONTRACT.md', 'AI surveillance contract'], ['DESIGN_REFERENCES.md', 'Design references']];
   let generation = 0;
   async function loadDoc(file) {
     const current = ++generation; const target = document.querySelector('.doc-body');
     target.textContent = 'Loading documentation…';
     document.querySelectorAll('.doc-nav button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.file === file)));
-    try { const response = await fetch('/docs/source?file=' + encodeURIComponent(file)); if (!response.ok) throw new Error(); const text = await response.text(); if (current === generation) renderMarkdown(text, target); }
+    try { const response = await fetch('/docs/content/' + encodeURIComponent(file)); if (!response.ok) throw new Error(); const text = await response.text(); if (current === generation) renderMarkdown(text, target); }
     catch { if (current === generation) target.textContent = 'This document is unavailable. Retry from the section list or inspect the repository docs directory.'; }
   }
   for (const [file, title] of docs) { const button = document.createElement('button'); button.type = 'button'; button.dataset.file = file; button.textContent = title; button.addEventListener('click', () => { history.replaceState(null, '', '/docs?file=' + file); loadDoc(file); }); document.querySelector('.doc-nav').append(button); }
   const requested = new URLSearchParams(location.search).get('file'); loadDoc(docs.some(([file]) => file === requested) ? requested : docs[0][0]);
 }
+
+window.initTrustRxExperience?.();

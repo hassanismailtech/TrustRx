@@ -2,14 +2,16 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
-const DOCS = new Set(['PRODUCT_PLAN.md', 'SITEMAP.md', 'TOOLS_AND_PLUGINS.md', 'ASSURANCE.md', 'PLATFORM_BLUEPRINT.md', 'TECHNICAL_PRD.md', 'DESIGN.md', 'IMPLEMENTATION_PLAN.md', 'AI_OPERATING_MODEL.md', 'ECOSYSTEM_DECISIONS.md', 'EVALUATION_QUICKSTART.md']);
+const DOCS = new Set(['PRODUCT_PLAN.md', 'SITEMAP.md', 'TOOLS_AND_PLUGINS.md', 'ASSURANCE.md', 'PLATFORM_BLUEPRINT.md', 'TECHNICAL_PRD.md', 'DESIGN.md', 'DESIGN_REFERENCES.md', 'IMPLEMENTATION_PLAN.md', 'AI_OPERATING_MODEL.md', 'AI_SURVEILLANCE_CONTRACT.md', 'ECOSYSTEM_DECISIONS.md', 'EVALUATION_QUICKSTART.md']);
 const ASSETS = new Map([
   ['/assets/site.css', ['apps/web/public/site.css', 'text/css']],
   ['/assets/site.js', ['apps/web/public/site.js', 'text/javascript']],
+  ['/assets/product-pages.js', ['apps/web/public/product-pages.js', 'text/javascript']],
+  ['/assets/experience.css', ['apps/web/public/experience.css', 'text/css']],
   ['/assets/console.js', ['apps/console/console.js', 'text/javascript']],
   ['/assets/console.css', ['apps/console/console.css', 'text/css']],
 ]);
-const PAGES = new Set(['/', '/platform', '/intelligence', '/developers', '/community', '/download', '/docs', '/about', '/contact', '/privacy', '/terms']);
+const PAGES = new Set(['/', '/platform', '/lite', '/ai', '/company', '/releases', '/intelligence', '/developers', '/community', '/download', '/docs', '/about', '/contact', '/privacy', '/terms']);
 function secureHeaders(response, privateResponse = false) {
   response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -27,6 +29,8 @@ async function serveStatic(request, response, { evaluation = false } = {}) {
   else if (['/console', '/console/'].includes(url.pathname)) { location = 'apps/console/index.html'; type = 'text/html'; }
   else if (url.pathname === '/docs/source' && DOCS.has(url.searchParams.get('file'))) {
     location = 'docs/' + url.searchParams.get('file'); type = 'text/plain';
+  } else if (url.pathname.startsWith('/docs/content/') && DOCS.has(url.pathname.slice('/docs/content/'.length))) {
+    location = 'docs/' + url.pathname.slice('/docs/content/'.length); type = 'text/plain';
   } else if (url.pathname === '/api/public/runtime') {
     secureHeaders(response);
     response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -42,4 +46,4 @@ async function serveStatic(request, response, { evaluation = false } = {}) {
     return true;
   } catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
-module.exports = { serveStatic, secureHeaders };
+module.exports = { serveStatic, secureHeaders, DOCS, ASSETS, PAGES };

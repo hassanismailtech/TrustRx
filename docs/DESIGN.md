@@ -160,3 +160,23 @@ viewport and software revision. Visual review must inspect rendered output;
 reading CSS or creating this document does not complete it. Test operational
 comprehension with an appropriate user: can they distinguish received, reviewed,
 verified, handed off and acknowledged without explanation from the founder?
+
+## Founder-directed colour and interaction revision — D009
+
+The founder supplied Auth0-style onboarding, Devin product-storytelling and Stripe
+colour/layering screenshots. Use a white/navy foundation with cobalt interaction,
+teal reporting, coral warmth and a selective blue/teal/coral hero field. This
+explicitly replaces a monochrome/drab interpretation and the generic no-gradient
+preference for this product. Keep meaning in text, not colour alone.
+
+The product-performs direction (seed 1732152007) uses a synthetic structured
+signal as the explanatory object: channel choice and capture/receipt/AI-context/
+review stages respond to keyboard/clicks. There is no submission or model call.
+The phone/receipt scene and evidence-context panel explain Lite and AI without
+using third-party assets or asserting a working provider. See DESIGN_REFERENCES.md
+for evidence types and outstanding competitor screenshot coverage.
+
+Maintain separate public storytelling and quieter operational-console density.
+Shared product identity does not require saturated operational status chrome.
+Verify the static build, 1440/768/390 reflow, navigation, task controls, focus and
+reduced motion. Full assistive-technology and taste acceptance remains separate.

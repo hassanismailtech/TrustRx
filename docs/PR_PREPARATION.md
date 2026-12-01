@@ -1,9 +1,17 @@
 # TrustRx commit stages and PR preparation
 
-Date: 1 December 2026. The delivery branch is pushed as draft PR #2 targeting
-`main`. The original local branch is preserved separately. Do not bypass Git
-lock failures, force-reset changes or imply that excluded worktree files are part
-of these commits.
+## Current candidate — 2 December 2026
+
+PR #2 is merged at `37031aa`. The public-safe candidate is committed as `433e914`
+on `feat/public-entry-d009`, based on fetched `origin/main`, and pushed. Draft
+PR #3 is open; Node 22, production dependency, PostgreSQL and Vercel checks
+passed on `a09ec91`.
+Local tests pass: 89 unit/contract/HTTP tests, 12 real-DB integration scenarios,
+typecheck, static website build and whitespace check. Rendered responsive/task
+checks pass; full accessibility and formal PR review remain open. Independent
+read-only candidate review found no significant issue. `.gitignore` and the four
+controlled planning documents remain outside the PR. No production deployment
+authority is implied.
 
 ## Current status
 
@@ -13,21 +21,20 @@ and console draft; evaluation/core changes and regression test code. Previously
 verified: 80 unit/contract/HTTP tests, compile/typecheck and whitespace checks.
 
 **In progress:** full visual/accessibility acceptance; dependency licence/notices
-review; D008 API-recreation, failure-cleanup and sub-millisecond cursor regressions.
-Clean root/evaluation installs pass. Initial rendered checks at 1440/768/390 show
-no horizontal overflow; phone-console keyboard focus is visible. The core real
-PostgreSQL journey passes locally. On code commit `e67324a`, PR checks for Node
-22 tests, production dependency audit and the Synthetic PostgreSQL workflow all
-passed after configuring the isolated cluster to disable Unix sockets and use
-loopback TCP. Obtain independent GitHub review and remaining acceptance evidence
-before merge.
+review and formal PR review. Independent read-only candidate review found no
+significant issue. The D008 API-recreation, failure-cleanup and sub-millisecond
+cursor regressions now pass in local tests. Rendered checks at
+1440/768/390 show no horizontal overflow; keyboard focus and reduced-motion
+behavior were checked. The expanded real PostgreSQL journey passes locally.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,
 supported release/restore/upgrade, named pilot owners and commercial validation.
 
-## Ordered commit groups
+## Earlier proposed commit groups
 
+The following grouping was considered before the current candidate. D008/D009
+work was ultimately committed together as the focused public-safe PR #3 below.
 | Stage | Proposed branch / commit outcome | Scope | Promotion gate |
 |---|---|---|---|
 | A | `docs/delivery-contract`: establish the governing product and delivery records | Public-safe specs, AGENTS, decisions/assumptions, progress, sitemap, tools, assurance, contribution/security guidance and related README links | Link/classification/consistency review; Git write access |
@@ -35,13 +42,11 @@ supported release/restore/upgrade, named pilot owners and commercial validation.
 | C | `fix/review-persistence`: align queue pagination and review persistence | Composite cursor/advisory lock changes, migration 0011, readiness IDs, controller conflict response and corresponding tests | Core real-DB journey passes locally; CI plus D008 recreation/failure/precision cases remain |
 | D | `feat/synthetic-evaluation`: compose the isolated evaluation runtime | apps/evaluation, synthetic factory, transport/integration tests, evaluation scripts/lockfile, quickstart and CI changes | Clean install/audit; real-database journey; independent review; no external-action states |
 
-These are dependent review units, not separate competing implementations. Split
-`package.json`, README and CI hunks intentionally where groups overlap; do not
-stage their entire mixed diff automatically. A documentation commit must describe
-later groups as proposed/unverified until their evidence is accepted. Root MIT
-metadata consistency is a separate narrow housekeeping hunk if retained.
+The table is historical context, not a sequence of pending branches. For future
+mixed changes, use a positive file/hunk allowlist and describe unverified stages
+as proposed rather than accepted.
 
-## Excluded from all public stages
+## Excluded from PR #3
 
 Preserve existing controlled/unrelated work without deleting or staging it:
 `docs/GTM_AND_FUNDING.md`, `docs/REGULATORY_WORKFLOW_REGISTER.md`,
@@ -52,15 +57,13 @@ positive file/hunk allowlist; never `git add .` or `git clean` for this handoff.
 
 ## PR gate and body
 
-Draft PR #2 is open from the inspected, committed allowlist. All required checks
-passed on code commit `e67324a`; this documentation-only status update will
-trigger a fresh run on the updated head. Verify that run and prepare outstanding
-acceptance evidence, risks and rollback details. No GitHub review is submitted;
-obtain independent review before merge. No automated merge/deployment.
+PR #2, which carried the preceding delivery increment, is merged. PR #3 is open
+as a draft; checks passed on `a09ec91`, including the Vercel preview. Later
+changes are documentation-only. Full accessibility acceptance, formal review and
+explicit production deployment
+authority remain required before merge. No production deployment is authorized.
 
-Use product-focused names and factual authorship. No invented contributors or
-automatic tool/vendor co-author trailers; mandatory dependency notices remain.
+Use product-focused names and factual authorship; do not invent contributors.
+Mandatory dependency notices remain.
 
-The Git blocker must be resolved before staging/committing in this checkout.
-Relevant failed integration/UI gates must be resolved before their stage becomes
-PR-ready. See [PROGRESS.md](PROGRESS.md) for explicit percentages and denominators.
+See [PROGRESS.md](PROGRESS.md) for explicit percentages and denominators.

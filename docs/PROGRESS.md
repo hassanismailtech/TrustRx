@@ -96,3 +96,10 @@ This counts the software PRD, not the entire commercial/research/GTM scope. No w
 | AI-03 | specified only | docs/TECHNICAL_PRD.md | No |
 
 80 unit/contract/HTTP tests previously passed; real DB and visual/accessibility/clean-install gates remain open. See DELIVERY_STATUS.md and PR_PREPARATION.md.
+
+## D009 evidence update — 1 December 2026
+
+89 unit/contract/HTTP tests and 12 real-PostgreSQL integration scenarios pass;
+public static build and rendered reflow/control evidence added.
+Denominators and accepted closure remain unchanged: 43/77 partially started,
+0/77 formally closed, 0/5 master gates closed. See D009_DELIVERY_EVIDENCE.md.

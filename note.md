@@ -12,3 +12,5 @@ Date: 1 December 2026. Material decisions only; public-safe. See docs/PRODUCT_PL
 | [D006](docs/decisions/D006/note.md) | Isolated synthetic database evaluation | Local real-DB journey verified; CI/release verification remains open |
 | [D007](docs/decisions/D007/note.md) | Shared implementation authority and change propagation | Active index; verification and delivery remain separate |
 | [D008](docs/decisions/D008/note.md) | Synthetic runtime lifecycle and precise queue boundaries | Narrow corrective increment; integration verification required |
+
+- [D009: public entry, restored AI vision and colourful reference-led design](docs/decisions/D009/note.md).

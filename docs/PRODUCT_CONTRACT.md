@@ -2,6 +2,15 @@
 
 ## Purpose
 
+The originating product vision is LLM-powered outbreak surveillance and risk
+intelligence for low-connectivity clinics in Nigeria and beyond. The private
+reporting/review and provenance foundations enable this AI-powered health-oracle
+vision; they do not replace it. Source-grounded LLM assistance is an explicit
+product workstream, beginning with permitted public-source extraction and review
+context. See [AI_SURVEILLANCE_CONTRACT.md](AI_SURVEILLANCE_CONTRACT.md) for task
+contracts, evaluation and the human-decision boundary. No model or real-time
+outbreak-detection capability is asserted to be operational by this statement.
+
 TrustRx is an offline-first epidemic-intelligence and trust layer for low-resource health systems. It gives designated frontline workers a structured SMS or USSD channel for syndromic signals, provides an independently verifiable chain of event provenance, and helps authorised surveillance teams review and hand off signals into their existing workflow.
 
 TrustRx strengthens the final-mile route to IDSR, SORMAS and DHIS2. It does not replace them.
