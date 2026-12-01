@@ -54,6 +54,7 @@ async function createEvaluationDatabase({ pgBin = process.env.TRUSTRX_PG_BIN, Po
   }
   try {
     await execute(executable('initdb'), ['-D', data, '-U', 'evaluation_migrator', '--auth=scram-sha-256', '--pwfile=' + passwordFile, '--encoding=UTF8', '--no-locale'], options);
+    await fs.appendFile(path.join(data, 'postgresql.conf'), "\nunix_socket_directories = ''\n");
     await fs.unlink(passwordFile);
     step = 'start isolated cluster';
     const port = await freePort();

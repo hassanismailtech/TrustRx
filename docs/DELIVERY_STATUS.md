@@ -34,7 +34,7 @@ acceptance or merge.
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
 | Git staging | Baseline, four incremental batches, delivery reconciliation and review fix are pushed in draft PR #2 to `main` | Existing `.gitignore` and controlled planning files remain uncommitted; all acceptance and review gates still apply |
-| Remote PR CI | Node 22 tests and production dependency audit passed; Synthetic PostgreSQL workflow failed before journey tests because `pg_ctl` could not start the isolated cluster | Failure handling now reports a bounded, secret-redacted startup-log tail; rerun and diagnose before merge |
+| Remote PR CI | Node 22 tests and production dependency audit passed; PostgreSQL startup log showed a permission failure creating its default Unix-socket lock under `/var/run/postgresql` | Isolated test cluster now disables Unix sockets and uses loopback TCP; confirm with a green remote rerun before merge |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |

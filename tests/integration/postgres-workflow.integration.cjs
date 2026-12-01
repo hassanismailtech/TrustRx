@@ -31,6 +31,8 @@ test('real PostgreSQL and HTTP synthetic reporting/review journey', { timeout: 1
     assert.equal(database.migrations.length, 11);
     const role = await database.pool.query('SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user');
     assert.equal(role.rows[0].rolsuper, false); assert.equal(role.rows[0].rolbypassrls, false);
+    const socketDirectories = await database.pool.query("SELECT setting FROM pg_settings WHERE name='unix_socket_directories'");
+    assert.ok(!socketDirectories.rows[0] || socketDirectories.rows[0].setting === '');
     assert.equal((await database.pool.query('SELECT * FROM facilities')).rows.length, 0);
   });
   await t.test('website, docs and console share navigable routes and safe headers', async () => {

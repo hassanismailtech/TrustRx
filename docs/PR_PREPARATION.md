@@ -19,11 +19,11 @@ Clean root/evaluation installs pass. Initial rendered checks at 1440/768/390 sho
 no horizontal overflow; phone-console keyboard focus is visible. The core real
 PostgreSQL journey passes locally. On PR #2, Node 22 tests and the production
 dependency audit passed, but the Synthetic PostgreSQL workflow failed before the
-journey tests because `pg_ctl` could not start the isolated cluster; the workflow
-output lacked the PostgreSQL server-log detail. Failure handling now includes a
-bounded, secret-redacted log tail and local test, type and database suites pass
-again. Diagnose the next remote run and obtain green CI, independent GitHub review
-and remaining acceptance evidence before merge.
+journey tests because PostgreSQL could not create its default Unix-socket lock
+under `/var/run/postgresql`. The isolated cluster now disables Unix sockets and
+uses loopback TCP; local test, type and database suites pass. Confirm the fix in
+the next remote run and obtain green CI, independent GitHub review and remaining
+acceptance evidence before merge.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,
