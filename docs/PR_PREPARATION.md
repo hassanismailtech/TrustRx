@@ -20,8 +20,10 @@ no horizontal overflow; phone-console keyboard focus is visible. The core real
 PostgreSQL journey passes locally. On PR #2, Node 22 tests and the production
 dependency audit passed, but the Synthetic PostgreSQL workflow failed before the
 journey tests because `pg_ctl` could not start the isolated cluster; the workflow
-output lacks the PostgreSQL server-log detail. Diagnose and obtain a green CI run,
-independent GitHub review and remaining acceptance evidence before merge.
+output lacked the PostgreSQL server-log detail. Failure handling now includes a
+bounded, secret-redacted log tail and local test, type and database suites pass
+again. Diagnose the next remote run and obtain green CI, independent GitHub review
+and remaining acceptance evidence before merge.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,

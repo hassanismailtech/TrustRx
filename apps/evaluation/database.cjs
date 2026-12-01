@@ -39,6 +39,7 @@ async function createEvaluationDatabase({ pgBin = process.env.TRUSTRX_PG_BIN, Po
   const runtimePassword = randomBytes(32).toString('hex');
   const ingressSecret = randomBytes(32).toString('hex');
   const passwordFile = path.join(directory, 'bootstrap-password');
+  const postgresLog = path.join(directory, 'postgres.log');
   await fs.writeFile(passwordFile, password, { mode: 0o600 });
   const env = Object.fromEntries(['PATH', 'SystemRoot', 'SYSTEMROOT', 'TEMP', 'TMP', 'HOME', 'LANG'].filter((key) => process.env[key]).map((key) => [key, process.env[key]]));
   const options = { windowsHide: true, timeout: 60000, env, maxBuffer: 1024 * 1024 };
@@ -56,7 +57,7 @@ async function createEvaluationDatabase({ pgBin = process.env.TRUSTRX_PG_BIN, Po
     await fs.unlink(passwordFile);
     step = 'start isolated cluster';
     const port = await freePort();
-    await execute(executable('pg_ctl'), ['-D', data, '-l', path.join(directory, 'postgres.log'), '-o', `-h 127.0.0.1 -p ${port}`, '-w', 'start'], options);
+    await execute(executable('pg_ctl'), ['-D', data, '-l', postgresLog, '-o', `-h 127.0.0.1 -p ${port}`, '-w', 'start'], options);
     started = true;
     step = 'connect and create synthetic database';
     const connection = { host: '127.0.0.1', port, database: 'postgres', connectionTimeoutMillis: 5000, statement_timeout: 10000 };
@@ -83,7 +84,14 @@ async function createEvaluationDatabase({ pgBin = process.env.TRUSTRX_PG_BIN, Po
     await close().catch(() => {});
     await fs.unlink(passwordFile).catch(() => {});
     // Keep the underlying error private: PostgreSQL errors can include command arguments.
-    const detail = String(error.stderr || error.message).replaceAll(password, '[redacted]').replaceAll(runtimePassword, '[redacted]').slice(-1200);
+    const details = [String(error.stderr || error.message)];
+    if (step === 'start isolated cluster') {
+      try { details.push(await fs.readFile(postgresLog, 'utf8')); }
+      catch (logError) {
+        if (logError.code !== 'ENOENT') details.push(`PostgreSQL startup log unavailable (${logError.code || 'READ_FAILED'}).`);
+      }
+    }
+    const detail = details.join('\n').replaceAll(password, '[redacted]').replaceAll(runtimePassword, '[redacted]').replaceAll(ingressSecret, '[redacted]').slice(-1200);
     throw new Error(`Synthetic database setup failed at ${step} (${error.code || 'DATABASE_SETUP'}): ${detail}`);
   }
 }
