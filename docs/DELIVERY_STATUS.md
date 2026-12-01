@@ -30,7 +30,7 @@ Prepared groups are not staged files or successful commits.
 | PostgreSQL integration | 11 passed, 0 failed | Fresh loopback-only synthetic cluster; migrations, tenant isolation, concurrency, rollback, review and pool recreation |
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
-| Git staging | Public-governance allowlist staged successfully | Feature branch; no new commit, push, PR or merge yet |
+| Git staging | Governance and public-shell commits recorded locally | `a37dd12` and `dda5a4b` on the feature branch; no push, PR or merge yet |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Not verified | Cached compiler recovery/staged driver do not prove distribution |

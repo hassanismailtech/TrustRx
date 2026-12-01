@@ -1,8 +1,8 @@
 # TrustRx commit stages and PR preparation
 
-Date: 1 December 2026. Status: group A staged on the feature branch; no new
-commit or PR yet. Do not bypass Git lock failures, force-reset changes or imply
-that unstaged groups exist as Git commits.
+Date: 1 December 2026. Groups A and B are committed locally; persistence and
+evaluation batches remain pending. Do not bypass Git lock failures, force-reset
+changes or imply that unstaged groups exist as Git commits.
 
 ## Current status
 
@@ -15,7 +15,7 @@ verified: 80 unit/contract/HTTP tests, compile/typecheck and whitespace checks.
 dependency integrity review; splitting/reviewing the accumulated changes. Initial
 rendered checks at 1440/768/390 show no horizontal overflow; phone-console
 keyboard focus is visible. The real PostgreSQL journey passes locally; written
-CI coverage has not run remotely. Group B-D staging remains pending.
+CI coverage has not run remotely. GitHub publication and merge remain pending.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,

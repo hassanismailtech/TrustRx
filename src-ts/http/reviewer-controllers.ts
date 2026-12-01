@@ -7,6 +7,7 @@ export interface ReviewerHttpResponse { status: number; body: unknown; }
 const STATES = new Set<SignalState>(['received', 'under_review', 'verified', 'referred', 'submitted_to_official_channel', 'acknowledged', 'closed', 'rejected']);
 
 function safeError(error: unknown, requestId: string): ReviewerHttpResponse {
+  if (error instanceof Error && error.name === 'SignalStateConflictError') return { status: 409, body: { error: 'STATE_CONFLICT', requestId } };
   if (error instanceof Error && error.name === 'AccessDeniedError') return { status: 403, body: { error: 'FORBIDDEN', requestId } };
   if (error instanceof Error && /^(Invalid|IdempotencyTenantMismatch)/.test(error.name)) return { status: 400, body: { error: 'INVALID_REQUEST', requestId } };
   return { status: 500, body: { error: 'REVIEW_WORKFLOW_FAILED', requestId } };

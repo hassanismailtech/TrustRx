@@ -8,10 +8,10 @@ Small coherent tested commits; PR after relevant checks; independent review and 
 ## Authority and evidence
 Explicit founder instruction.
 
-80 unit/contract/HTTP tests, 11 real-PostgreSQL integration tests, typecheck,
-whitespace check and high-severity dependency audits pass. The approved public
-governance allowlist staged successfully on the feature branch; no new commit,
-push or PR has been made yet.
+The public governance and website/console batches are committed locally as
+`a37dd12` and `dda5a4b`. Unit/contract/HTTP tests, local real-PostgreSQL
+integration, typecheck, whitespace check and high-severity dependency audits
+pass. No push or PR has been made yet.
 
 ## Alternative and tradeoff
 One large unverified commit, false commit claims or bypassing protected metadata. Reversibility: preserve source/history, change through a new decision and relevant tests; do not silently overwrite prior choices.
