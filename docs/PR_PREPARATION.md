@@ -1,10 +1,9 @@
 # TrustRx commit stages and PR preparation
 
-Date: 1 December 2026. Seven commits are pushed on
-`feat/synthetic-evaluation-workflow`; draft PR #2 targets `main`. The original
-local branch is preserved separately. Do not bypass Git lock failures,
-force-reset changes or imply that excluded worktree files are part of these
-commits.
+Date: 1 December 2026. The delivery branch is pushed as draft PR #2 targeting
+`main`. The original local branch is preserved separately. Do not bypass Git
+lock failures, force-reset changes or imply that excluded worktree files are part
+of these commits.
 
 ## Current status
 
@@ -17,13 +16,11 @@ verified: 80 unit/contract/HTTP tests, compile/typecheck and whitespace checks.
 review; D008 API-recreation, failure-cleanup and sub-millisecond cursor regressions.
 Clean root/evaluation installs pass. Initial rendered checks at 1440/768/390 show
 no horizontal overflow; phone-console keyboard focus is visible. The core real
-PostgreSQL journey passes locally. On PR #2, Node 22 tests and the production
-dependency audit passed, but the Synthetic PostgreSQL workflow failed before the
-journey tests because PostgreSQL could not create its default Unix-socket lock
-under `/var/run/postgresql`. The isolated cluster now disables Unix sockets and
-uses loopback TCP; local test, type and database suites pass. Confirm the fix in
-the next remote run and obtain green CI, independent GitHub review and remaining
-acceptance evidence before merge.
+PostgreSQL journey passes locally. On code commit `e67324a`, PR checks for Node
+22 tests, production dependency audit and the Synthetic PostgreSQL workflow all
+passed after configuring the isolated cluster to disable Unix sockets and use
+loopback TCP. Obtain independent GitHub review and remaining acceptance evidence
+before merge.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,
@@ -55,10 +52,11 @@ positive file/hunk allowlist; never `git add .` or `git clean` for this handoff.
 
 ## PR gate and body
 
-Draft PR #2 is open from the inspected, committed allowlist. Resolve the failed
-PostgreSQL CI job and verify all required checks; prepare any outstanding
-acceptance evidence, risks and rollback details. Obtain independent GitHub review
-before merge. No automated merge/deployment.
+Draft PR #2 is open from the inspected, committed allowlist. All required checks
+passed on code commit `e67324a`; this documentation-only status update will
+trigger a fresh run on the updated head. Verify that run and prepare outstanding
+acceptance evidence, risks and rollback details. No GitHub review is submitted;
+obtain independent review before merge. No automated merge/deployment.
 
 Use product-focused names and factual authorship. No invented contributors or
 automatic tool/vendor co-author trailers; mandatory dependency notices remain.
