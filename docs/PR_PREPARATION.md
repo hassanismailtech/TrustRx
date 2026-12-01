@@ -1,8 +1,9 @@
 # TrustRx commit stages and PR preparation
 
-Date: 1 December 2026. Groups A-C are committed locally; the evaluation batch
-remains to be committed. Do not bypass Git lock failures, force-reset changes or
-imply that unstaged groups exist as Git commits.
+Date: 1 December 2026. Four incremental groups are committed on
+`feat/synthetic-evaluation-workflow`, alongside the pre-existing local baseline
+commit `76d18fa`. Do not bypass Git lock failures, force-reset changes or imply
+that excluded worktree files are part of these commits.
 
 ## Current status
 
@@ -15,8 +16,8 @@ verified: 80 unit/contract/HTTP tests, compile/typecheck and whitespace checks.
 review; D008 API-recreation, failure-cleanup and sub-millisecond cursor regressions.
 Clean root/evaluation installs pass. Initial rendered checks at 1440/768/390 show
 no horizontal overflow; phone-console keyboard focus is visible. The core real
-PostgreSQL journey passes locally; written CI coverage has not run remotely.
-GitHub publication and merge remain pending.
+PostgreSQL journey passes locally; remote CI, independent review and the remaining
+acceptance evidence are merge gates.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,
@@ -28,7 +29,7 @@ supported release/restore/upgrade, named pilot owners and commercial validation.
 |---|---|---|---|
 | A | `docs/delivery-contract`: establish the governing product and delivery records | Public-safe specs, AGENTS, decisions/assumptions, progress, sitemap, tools, assurance, contribution/security guidance and related README links | Link/classification/consistency review; Git write access |
 | B | `feat/company-console-navigation`: connect company, docs and console entry points | apps/web, apps/console, apps/shared; relevant sitemap/design/README and public-start script hunk | Route tests, rendered mobile/tablet/desktop, keyboard/contrast/reflow; no DB claim |
-| C | `fix/review-persistence`: align queue pagination and review persistence | Composite cursor/advisory lock changes, migration 0011, readiness IDs, controller conflict response and corresponding tests | Real PostgreSQL migrations/tenant/concurrency/rollback tests must pass |
+| C | `fix/review-persistence`: align queue pagination and review persistence | Composite cursor/advisory lock changes, migration 0011, readiness IDs, controller conflict response and corresponding tests | Core real-DB journey passes locally; CI plus D008 recreation/failure/precision cases remain |
 | D | `feat/synthetic-evaluation`: compose the isolated evaluation runtime | apps/evaluation, synthetic factory, transport/integration tests, evaluation scripts/lockfile, quickstart and CI changes | Clean install/audit; real-database journey; independent review; no external-action states |
 
 These are dependent review units, not separate competing implementations. Split

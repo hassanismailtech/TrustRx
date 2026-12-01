@@ -9,14 +9,14 @@ to risk/owner review. Map exact original requirement IDs before claiming coverag
 
 | Area | Required evidence | Current state |
 |---|---|---|
-| Identity/session | Expiry, revocation, fixation, CSRF/origin/cookie and recovery | Evaluation sessions only; review fixes require regression verification |
+| Identity/session | Expiry, revocation, fixation, CSRF/origin/cookie and recovery | Evaluation sessions only; unit and local integration tests pass; no production auth claim |
 | Role/tenant | Direct IDs, fields/exports and non-owner database tests | Unit checks and local isolated PostgreSQL journey pass; CI repeat pending |
 | Input/output | Bounded validation, parameterised SQL, encoding, safe export | Code/unit foundations; no full adversarial audit |
 | Durability | Atomic receipt, concurrency/retry, stale decision, immutable audit/recovery | Local real-DB scenarios pass; CI repeat pending |
 | Browser/transport | CSP, framing, MIME/referrer, production TLS/config | Local header implementation; hosting/TLS review outstanding |
 | Secrets/supply chain | No source/log/client secrets, lock integrity, scan/notices | Root/evaluation clean installs and high-severity audits pass; eight low findings remain in the Hedera SDK dependency tree; licence/notices review pending |
 | Restricted data | Minimisation, processors, lawful processing, disclosure/retention | Synthetic only; no real-data approval |
-| External truth states | No fabricated dispatch/acknowledgement | Evaluation endpoint restricted; regression test required |
+| External truth states | No fabricated dispatch/acknowledgement | Evaluation endpoint restricted; unit test confirms external transitions are rejected |
 | Agents | Purpose/tool/data limits, injection/egress tests and audit | Model specified; no production agents activated |
 
 ## WCAG 2.2 AA acceptance

@@ -8,12 +8,12 @@ Small coherent tested commits; PR after relevant checks; independent review and 
 ## Authority and evidence
 Explicit founder instruction.
 
-The public governance, website/console and persistence batches are committed
-locally as `a37dd12`, `dda5a4b` and `969128d`. Unit/contract/HTTP tests,
-local real-PostgreSQL integration, clean installs, typecheck, whitespace check
-and high-severity dependency audits pass. D008's remaining failure/recreation/
-precision regressions, full visual acceptance, remote CI and independent review
-are still gates; no push or PR has been made yet.
+The public governance, website/console, persistence and evaluation batches are
+committed locally as `a37dd12`, `dda5a4b`, `969128d` and `75e65d1`. Unit/contract/
+HTTP tests, local real-PostgreSQL integration, clean installs, typecheck,
+whitespace check and high-severity dependency audits pass. D008's remaining
+failure/recreation/precision regressions, full visual acceptance, remote CI and
+independent review are still gates; do not merge around them.
 
 ## Alternative and tradeoff
 One large unverified commit, false commit claims or bypassing protected metadata. Reversibility: preserve source/history, change through a new decision and relevant tests; do not silently overwrite prior choices.
