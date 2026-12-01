@@ -1,0 +1,8 @@
+{
+  "name": "@trustrx/local-evaluation",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Loopback-only synthetic evaluation of the TrustRx console and PostgreSQL core.",
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "pg": "8.23.1" }
+}

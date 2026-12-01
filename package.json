@@ -4,8 +4,12 @@
   "description": "Offline-first epidemic-intelligence and integrity infrastructure for authorised public-health surveillance workflows.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node apps/web/server.cjs",
+    "dev": "node --watch apps/web/server.cjs",
+    "start:legacy": "node server.js",
+    "dev:evaluation": "npm run build:core && node apps/evaluation/start.cjs",
+    "setup:evaluation": "npm ci --prefix apps/evaluation --ignore-scripts",
+    "test:integration": "npm run build:core && node --test tests/integration/postgres-workflow.integration.cjs",
     "build:core": "tsc -p tsconfig.build.json",
     "test": "npm run build:core && node --test",
     "typecheck": "tsc --noEmit"
@@ -16,7 +20,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/hassanismailtech/TrustRx/issues"

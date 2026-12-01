@@ -14,7 +14,7 @@ to risk/owner review. Map exact original requirement IDs before claiming coverag
 | Input/output | Bounded validation, parameterised SQL, encoding, safe export | Code/unit foundations; no full adversarial audit |
 | Durability | Atomic receipt, concurrency/retry, stale decision, immutable audit/recovery | Local real-DB scenarios pass; CI repeat pending |
 | Browser/transport | CSP, framing, MIME/referrer, production TLS/config | Local header implementation; hosting/TLS review outstanding |
-| Secrets/supply chain | No source/log/client secrets, lock integrity, scan/notices | High-severity root and evaluation audits pass; eight low findings remain in the Hedera SDK dependency tree; clean install/notices review pending |
+| Secrets/supply chain | No source/log/client secrets, lock integrity, scan/notices | Root/evaluation clean installs and high-severity audits pass; eight low findings remain in the Hedera SDK dependency tree; licence/notices review pending |
 | Restricted data | Minimisation, processors, lawful processing, disclosure/retention | Synthetic only; no real-data approval |
 | External truth states | No fabricated dispatch/acknowledgement | Evaluation endpoint restricted; regression test required |
 | Agents | Purpose/tool/data limits, injection/egress tests and audit | Model specified; no production agents activated |

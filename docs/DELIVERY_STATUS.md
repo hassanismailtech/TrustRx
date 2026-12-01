@@ -30,10 +30,10 @@ Prepared groups are not staged files or successful commits.
 | PostgreSQL integration | 11 passed, 0 failed | Fresh loopback-only synthetic cluster; migrations, tenant isolation, concurrency, rollback, review and pool recreation |
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
-| Git staging | Governance and public-shell commits recorded locally | `a37dd12` and `dda5a4b` on the feature branch; no push, PR or merge yet |
+| Git staging | Governance, public-shell and persistence commits recorded locally | `a37dd12`, `dda5a4b` and `969128d` on the feature branch; evaluation batch remains local |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
-| Clean install/dependency scan | Not verified | Cached compiler recovery/staged driver do not prove distribution |
+| Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
 
 No production/cloud changes, live feed/channel/handoff, real health data, clinical
 result, partner agreement or external publication/contact occurred. Map/export
@@ -42,10 +42,11 @@ plan, not a live feed. Current preview is temporary local development, not hosti
 or a promise of background operation.
 
 ## Before promotion
-1. Re-run the real-DB journey in CI and retain the local acceptance evidence above.
+1. Add D008 regressions for API recreation, startup/close failure and distinct
+   sub-millisecond cursor ordering; then rerun the real-DB journey in CI.
 2. Direction selection, rendered look/fix and viewport/reflow, keyboard/focus,
    contrast, targets and error-recovery checks.
-3. Clean dependency installation/integrity and audit.
+3. Review dependency licences/notices and the remaining low-severity advisory.
 4. Authorised Git metadata writes; split tested units; commit; PR with evidence;
    independent review/required CI before merge.
 5. Explicit hosting decision and reconciliation of legacy public routing with

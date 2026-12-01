@@ -1,8 +1,8 @@
 # TrustRx commit stages and PR preparation
 
-Date: 1 December 2026. Groups A and B are committed locally; persistence and
-evaluation batches remain pending. Do not bypass Git lock failures, force-reset
-changes or imply that unstaged groups exist as Git commits.
+Date: 1 December 2026. Groups A-C are committed locally; the evaluation batch
+remains to be committed. Do not bypass Git lock failures, force-reset changes or
+imply that unstaged groups exist as Git commits.
 
 ## Current status
 
@@ -11,11 +11,12 @@ decision/assumption pairs; tool/security/accessibility registers; sitemap; websi
 and console draft; evaluation/core changes and regression test code. Previously
 verified: 80 unit/contract/HTTP tests, compile/typecheck and whitespace checks.
 
-**In progress:** full visual/accessibility acceptance; clean-install and
-dependency integrity review; splitting/reviewing the accumulated changes. Initial
-rendered checks at 1440/768/390 show no horizontal overflow; phone-console
-keyboard focus is visible. The real PostgreSQL journey passes locally; written
-CI coverage has not run remotely. GitHub publication and merge remain pending.
+**In progress:** full visual/accessibility acceptance; dependency licence/notices
+review; D008 API-recreation, failure-cleanup and sub-millisecond cursor regressions.
+Clean root/evaluation installs pass. Initial rendered checks at 1440/768/390 show
+no horizontal overflow; phone-console keyboard focus is visible. The core real
+PostgreSQL journey passes locally; written CI coverage has not run remotely.
+GitHub publication and merge remain pending.
 
 **Planned:** working map/export adapters, SMS/USSD provider sessions, licensed
 public-source ingestion/editorial publishing, approved institutional handoff,
