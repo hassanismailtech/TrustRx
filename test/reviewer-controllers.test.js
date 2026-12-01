@@ -19,3 +19,9 @@ test('review decision controller validates payload and records a human decision'
   assert.equal(calls[0].organisationId, 'org-1');
   assert.equal((await controller.post({ ...request, method: 'POST', body: { unsafe: 'data' } })).status, 400);
 });
+
+test('review decision controller returns conflict without leaking stale decision details', async () => {
+  const controller = new ReviewDecisionController({ resolve: async () => actor }, { decide: async () => { throw Object.assign(new Error('private database detail'), { name: 'SignalStateConflictError' }); } });
+  const result = await controller.post({ ...request, method: 'POST', body: { id: 'decision-1', signalId: 'signal-1', expectedState: 'received', nextState: 'under_review', rationale: 'Start synthetic review.', decidedAt: '2026-12-01T00:00:00.000Z' } });
+  assert.deepEqual(result, { status: 409, body: { error: 'STATE_CONFLICT', requestId: 'req-1' } });
+});

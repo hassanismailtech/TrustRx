@@ -25,6 +25,7 @@ type ReviewerQueueRow = {
   severity: ReviewerQueueItem['severity'];
   state: SignalState;
   received_at: Date | string;
+  cursor_received_at: string;
   integrity_status: ReviewerQueueItem['integrityStatus'];
 };
 
@@ -39,6 +40,10 @@ export class PostgresSignalRepository implements SignalRepository {
 
   async createIdempotent(input: IdempotentSignalCreate): Promise<IdempotentCreateResult> {
     return this.withTenant(input.organisationId, async (client) => {
+      // Serialise only this tenant/key pair, including the first concurrent use.
+      // A SELECT FOR UPDATE cannot lock a row that has not been inserted yet.
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+        [JSON.stringify([input.organisationId, input.idempotency.scope, input.idempotency.key])]);
       const existing = await client.query<{ request_fingerprint: string; status: 'reserved' | 'completed' | 'expired'; signal_id: string | null }>(
         `SELECT request_fingerprint, status, signal_id FROM idempotency_keys
           WHERE scope = $1 AND idempotency_key = $2 FOR UPDATE`,
@@ -118,24 +123,27 @@ export class PostgresSignalRepository implements SignalRepository {
   }
 
   async listReviewerQueue(input: { organisationId: string; limit: number; before: string | null }): Promise<ReviewerQueuePage> {
+    const cursor = decodeQueueCursor(input.before);
     return this.withTenant(input.organisationId, async (client) => {
       const result = await client.query<ReviewerQueueRow>(
-        `SELECT s.id AS signal_id, f.facility_ref, s.syndrome_code, s.case_count, s.severity, s.state, s.received_at, ic.status AS integrity_status
+        `SELECT s.id AS signal_id, f.facility_ref, s.syndrome_code, s.case_count, s.severity, s.state, s.received_at,
+                to_char(s.received_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cursor_received_at,
+                ic.status AS integrity_status
            FROM signal_reports s
            JOIN facilities f ON f.id = s.facility_id
            JOIN integrity_commitments ic ON ic.signal_id = s.id
           WHERE s.state IN ('received', 'under_review')
-            AND ($1::timestamptz IS NULL OR s.received_at < $1::timestamptz)
+            AND ($1::timestamptz IS NULL OR (s.received_at, s.id) < ($1::timestamptz, $3::uuid))
           ORDER BY s.received_at DESC, s.id DESC
           LIMIT $2`,
-        [input.before, input.limit + 1],
+        [cursor?.receivedAt ?? null, input.limit + 1, cursor?.id ?? null],
       );
       const hasMore = result.rows.length > input.limit;
       const rows = result.rows.slice(0, input.limit);
       const finalRow = rows.at(-1);
       return {
         items: rows.map((row) => ({ signalId: row.signal_id, facilityRef: row.facility_ref, syndromeCode: row.syndrome_code, caseCount: row.case_count, severity: row.severity, state: row.state, receivedAt: new Date(row.received_at).toISOString(), integrityStatus: row.integrity_status })),
-        nextCursor: hasMore && finalRow ? new Date(finalRow.received_at).toISOString() : null,
+        nextCursor: hasMore && finalRow ? Buffer.from(JSON.stringify({ receivedAt: finalRow.cursor_received_at, id: finalRow.signal_id })).toString('base64url') : null,
       };
     });
   }
@@ -198,6 +206,25 @@ export class PostgresSignalRepository implements SignalRepository {
       [input.integrity.id, input.signal.id, input.integrity.commitment, input.integrity.status],
     );
     await this.insertAudit(client, input.organisationId, input.audit);
+  }
+}
+
+function decodeQueueCursor(value: string | null): { receivedAt: string; id: string } | null {
+  if (value === null) return null;
+  try {
+    if (!/^[A-Za-z0-9_-]{1,256}$/.test(value)) throw new Error();
+    const parsed: unknown = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+    if (!parsed || typeof parsed !== 'object') throw new Error();
+    const item = parsed as Record<string, unknown>;
+    if (Object.keys(item).length !== 2 || typeof item.receivedAt !== 'string' || typeof item.id !== 'string'
+      || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.(?:\d{3}|\d{6})Z$/.test(item.receivedAt)
+      || !Number.isFinite(Date.parse(item.receivedAt))
+      || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(item.id)) throw new Error();
+    return { receivedAt: item.receivedAt, id: item.id };
+  } catch {
+    const error = new Error('Reviewer queue cursor is invalid');
+    error.name = 'InvalidReviewerQueueCursorError';
+    throw error;
   }
 }
 
