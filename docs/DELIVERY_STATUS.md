@@ -17,7 +17,8 @@ acceptance or merge.
 - Typed intake; composite queue cursor; concurrent first-key serialization;
   stale-decision conflict response; migration 0011.
 - Independent review fixes: no fabricated external-action transitions; idempotent
-  logout and expired-session recovery. Regression transport tests pass.
+  logout, expired-session recovery and case-insensitive JSON media types with
+  parameters. Regression transport tests pass.
 - Strict AGENTS, governing contract, tool register, sitemap, assurance contract,
   six decision-note/assumption pairs and README links.
 

@@ -12,7 +12,8 @@ test('evaluation transport enforces session/origin boundaries without claiming d
   assert.equal((await fetch(origin + '/api/v1/session')).status, 401);
   assert.equal((await post('/api/evaluation/session', { role: 'reviewer' })).status, 403);
   assert.equal((await post('/api/evaluation/session', { role: 'reviewer' }, { 'X-Evaluation-Key': application.bootstrapKey, Origin: 'https://untrusted.example' })).status, 403);
-  const login = await post('/api/evaluation/session', { role: 'reviewer' }, { 'X-Evaluation-Key': application.bootstrapKey });
+  assert.equal((await post('/api/evaluation/session', { role: 'reviewer' }, { 'X-Evaluation-Key': application.bootstrapKey, 'Content-Type': 'text/plain' })).status, 415);
+  const login = await post('/api/evaluation/session', { role: 'reviewer' }, { 'X-Evaluation-Key': application.bootstrapKey, 'Content-Type': 'Application/JSON; charset=utf-8' });
   assert.equal(login.status, 200);
   assert.match(login.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
   const cookie = login.headers.get('set-cookie').split(';')[0];

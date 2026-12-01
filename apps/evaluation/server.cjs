@@ -14,7 +14,8 @@ const { assertCanReviewSignal } = require('../../build/domain/access-control.js'
 const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 
 async function readBody(request) {
-  if (request.headers['content-type'] !== 'application/json') throw Object.assign(new Error(), { status: 415 });
+  const mediaType = request.headers['content-type']?.split(';', 1)[0].trim().toLowerCase();
+  if (mediaType !== 'application/json') throw Object.assign(new Error(), { status: 415 });
   let length = 0; const chunks = [];
   for await (const chunk of request) {
     length += chunk.length;
