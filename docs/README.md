@@ -52,3 +52,10 @@ and private security-reporting entry points are [CONTRIBUTING.md](../CONTRIBUTIN
 and [SECURITY.md](../SECURITY.md).
 
 Version 0.1 is the implementation baseline. It must be reviewed with the founding, clinical-surveillance and privacy owners before any real data is processed. All development until then uses synthetic data only.
+
+## Public entry implementation (D009)
+
+Read the [AI surveillance contract](AI_SURVEILLANCE_CONTRACT.md),
+[design references](DESIGN_REFERENCES.md) and
+[delivery evidence](D009_DELIVERY_EVIDENCE.md). The public static build connects
+the product family; it does not enable model inference or private evaluation APIs.

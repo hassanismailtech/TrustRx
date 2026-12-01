@@ -31,3 +31,16 @@ For route changes update this file, navigation/route tests and README together.
 Check current-route indicators, no orphan pages, keyboard/focus, narrow-screen
 reflow, safe unknown routes and a consistent route back to website/docs.
 Deployment redirects/canonical domains need a separate verified hosting decision.
+
+## Added public entry routes — D009
+
+- /lite: low-connectivity reporting product and channel boundary.
+- /ai: LLM-powered surveillance vision and task/evaluation contract.
+- /company: mission, context and collaboration entry.
+- /releases: local evaluation, actual documentation download and repository release links.
+- /dashboard redirects to /console in the proposed Vercel configuration.
+- /docs/content/<allowlisted-file>.md is the shared local/static documentation URL.
+
+Vercel now builds the public-only apps into build/web. Its runtime capability
+JSON says consoleAvailable:false; it does not publish the evaluation API. The
+root company entry leads to all product surfaces and the console returns to it.

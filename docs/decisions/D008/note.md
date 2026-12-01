@@ -39,3 +39,16 @@ rules. Reversible through a reviewed code/contract change, without editing appli
 migrations. Revisit for persistent cluster attachment or multi-process operation.
 
 See [assumptions.md](assumptions.md).
+
+## Regression evidence — 2 December 2026
+
+`npm test`: 89 passed, 0 failed/skipped, including seven lifecycle regressions in
+`test/evaluation-lifecycle.test.js`. `npm run test:integration`: 12 passed,
+including HTTP application recreation, authentication reset, receipt replay,
+changed-payload conflict, unchanged atomic record counts, and distinct
+.123900/.123800 cursor pagination. API recreation is in-process and does not
+establish operating-system process restart, database restart or restore
+acceptance. `npm run typecheck` and `git diff --check` passed.
+
+The local candidate is uncommitted on a branch based on live `main`. Independent
+review is pending; no merge or deployment is claimed.

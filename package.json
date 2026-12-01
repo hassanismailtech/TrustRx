@@ -11,6 +11,8 @@
     "setup:evaluation": "npm ci --prefix apps/evaluation --ignore-scripts",
     "test:integration": "npm run build:core && node --test tests/integration/postgres-workflow.integration.cjs",
     "build:core": "tsc -p tsconfig.build.json",
+    "build:web": "node scripts/build-web.cjs",
+    "preview:web": "node apps/web/preview.cjs",
     "test": "npm run build:core && node --test",
     "typecheck": "tsc --noEmit"
   },

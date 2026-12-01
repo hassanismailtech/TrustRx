@@ -11,3 +11,9 @@ Date: 1 December 2026. Owner: Hassan.
 
 Unit tests are not database evidence. Host-restricted loopback or initialization
 leaves integrated acceptance blocked, without skipped-test promotion.
+
+Verification update, 2 December 2026: seven lifecycle checks pass in the 89-test
+suite. The real-PostgreSQL scenario also passed API recreation, replay/conflict,
+atomic record-count and distinct sub-millisecond pagination cases in a fresh
+isolated cluster. Revisit for OS-process/database restart or restore acceptance;
+those are not established by in-process application recreation.

@@ -1,6 +1,7 @@
 # TrustRx
 
-TrustRx is building offline-first epidemic-intelligence infrastructure for
+TrustRx is building LLM-powered outbreak surveillance for low-connectivity clinics,
+with offline-first epidemic-intelligence infrastructure for
 authorised public-health workflows. It helps registered reporters submit
 minimum-necessary syndromic signals, preserves a private audit trail, and gives
 authorised reviewers evidence for an approved official-system handoff.
@@ -94,3 +95,15 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the synthetic-only contribution and
 verification path, and [SECURITY.md](SECURITY.md) before reporting a security
 concern. [Ecosystem decisions](docs/ECOSYSTEM_DECISIONS.md) record the proposed
 build-versus-configure comparison and professionalisation priorities.
+
+## Public website build
+
+Run `npm run build:web`, then `npm run preview:web` to inspect the exact static
+output at http://127.0.0.1:4173. Vercel uses `build/web` as the public entry before
+console, Lite, AI, intelligence, company, community, docs and releases. A public
+console has no connected private runtime. Deployment remains a separate step.
+
+The [AI surveillance contract](docs/AI_SURVEILLANCE_CONTRACT.md) preserves the
+originating vision; [design references](docs/DESIGN_REFERENCES.md) distinguish
+inspected references from pending competitor captures. See the
+[D009 evidence](docs/D009_DELIVERY_EVIDENCE.md) for verification and open gates.

@@ -52,3 +52,14 @@ The encrypted private store contains the full event, workflow state, evidence, p
 3. Implement private event creation, audit events, commitment generation and HCS testnet verifier.
 4. Implement reporter workflow, reviewer queue and rules-based prioritisation.
 5. Implement the partner-approved handoff adapter and controlled dashboard.
+
+## AI context boundary and public hosting — D009
+
+The LLM-assisted surveillance workstream is specified in AI_SURVEILLANCE_CONTRACT.md.
+An approved task receives purpose-limited inputs and emits a source-linked draft;
+it cannot declare outbreaks, widen access or execute handoffs. Reporting facts,
+model context, human decisions and integrity commitments stay distinct.
+
+The Vercel entry build is static public content plus the console shell; it excludes
+local PostgreSQL, evaluation sessions, provider secrets and private API handlers.
+Cloud API/auth/backend hosting is a separate decision, not inferred from that build.

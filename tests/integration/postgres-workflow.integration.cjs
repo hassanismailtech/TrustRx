@@ -11,8 +11,8 @@ const { SignalIngressService } = require('../../build/services/signal-ingress-se
 test('real PostgreSQL and HTTP synthetic reporting/review journey', { timeout: 120000 }, async (t) => {
   const database = await createEvaluationDatabase();
   t.after(() => database.close());
-  const application = createEvaluationServer(database.pool, { ingressSecret: database.ingressSecret });
-  const origin = await application.listen();
+  let application = createEvaluationServer(database.pool, { ingressSecret: database.ingressSecret });
+  let origin = await application.listen();
   t.after(() => application.close());
   let cookie = '';
   async function call(route, { body, headers = {}, method = body === undefined ? 'GET' : 'POST' } = {}) {
@@ -62,6 +62,21 @@ test('real PostgreSQL and HTTP synthetic reporting/review journey', { timeout: 1
     assert.equal((await call('/api/v1/signals', { body: { ...payload, caseCount: 4 }, headers: { 'Idempotency-Key': key } })).response.status, 409);
     assert.equal((await database.admin.query('SELECT count(*)::int AS n FROM signal_reports')).rows[0].n, 1);
     assert.equal((await database.admin.query('SELECT count(*)::int AS n FROM outbox_events')).rows[0].n, 1);
+    // Recreate the HTTP application, not just its pool. Sessions are deliberately
+    // process-local, while the cluster-owned ingress secret preserves replay.
+    await application.close();
+    application = createEvaluationServer(database.pool, { ingressSecret: database.ingressSecret });
+    origin = await application.listen();
+    assert.equal((await call('/api/v1/session')).response.status, 401);
+    cookie = '';
+    await login('reporter');
+    const recovered = await call('/api/v1/signals', { body: payload, headers: { 'Idempotency-Key': key } });
+    assert.equal(recovered.response.status, 200);
+    assert.equal(recovered.data.signalRef, signalId);
+    assert.equal((await call('/api/v1/signals', { body: { ...payload, caseCount: 4 }, headers: { 'Idempotency-Key': key } })).response.status, 409);
+    for (const table of ['signal_reports', 'integrity_commitments', 'audit_events', 'outbox_events', 'idempotency_keys']) {
+      assert.equal((await database.admin.query(`SELECT count(*)::int AS n FROM ${table}`)).rows[0].n, 1, table);
+    }
   });
   await t.test('concurrent first requests create one signal and one atomic outbox event', async () => {
     const key = randomUUID();
@@ -92,6 +107,25 @@ test('real PostgreSQL and HTTP synthetic reporting/review journey', { timeout: 1
     assert.notEqual(page1.data.items[0].signalId, page2.data.items[0].signalId);
     assert.equal(page2.data.nextCursor, null);
     assert.equal((await call('/api/v1/reviewer/queue?before=invalid')).response.status, 400);
+  });
+  await t.test('composite pagination preserves distinct sub-millisecond receipt timestamps', async () => {
+    await database.admin.query(
+      `UPDATE signal_reports SET received_at = CASE WHEN id=$1
+         THEN '2026-12-01T00:00:00.123900Z'::timestamptz
+         ELSE '2026-12-01T00:00:00.123800Z'::timestamptz END`, [signalId]);
+    const first = await call('/api/v1/reviewer/queue?limit=1');
+    assert.equal(first.response.status, 200);
+    assert.equal(first.data.items[0].signalId, signalId);
+    assert.ok(first.data.nextCursor);
+    const cursor = JSON.parse(Buffer.from(first.data.nextCursor, 'base64url').toString('utf8'));
+    assert.equal(cursor.receivedAt, '2026-12-01T00:00:00.123900Z');
+    const second = await call('/api/v1/reviewer/queue?limit=1&before=' + first.data.nextCursor);
+    assert.equal(second.response.status, 200);
+    assert.equal(second.data.items.length, 1);
+    assert.notEqual(second.data.items[0].signalId, signalId);
+    assert.equal(second.data.nextCursor, null);
+    // Millisecond display values may match; ordering must still retain both rows.
+    assert.equal(first.data.items[0].receivedAt, second.data.items[0].receivedAt);
   });
   await t.test('review persists entry state, rejects stale writes and preserves immutable audit', async () => {
     const start = { signalId, expectedState: 'received', nextState: 'under_review', rationale: 'Start the synthetic review.' };

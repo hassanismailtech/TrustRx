@@ -2,17 +2,27 @@
 Date: 1 December 2026. Owner: Hassan. Installed, available, connected, authorised
 and exercised are distinct. This register covers current work, not every account.
 
+## Current candidate verification — 2 December 2026
+
+Fetched `origin/main` at merge commit `37031aa`; PR #2 is merged. Node/npm, Git,
+the GitHub CLI and local PostgreSQL integration are available. The local candidate
+is uncommitted on `feat/public-entry-d009`; 89 tests and 12 PostgreSQL scenarios
+pass, along with typecheck and public static build. A scoped read-only review is
+pending. No Vercel deployment, GCP configuration, provider activation or external
+outreach was performed. The rows below describe tool boundaries, not credentials
+or blanket authority.
+
 | Capability | Actual state/use | Scope and next-action boundary |
 |---|---|---|
-| Local Git | Read/diff exercised; index write denied | TrustRx only; no successful commit/push/PR/merge |
-| GitHub connector | Prior selected repository/source reads; capability discovery | Verify repo/branch, CI and preview side effects before remote mutation |
+| Local Git | Fetch and branch creation succeeded; candidate still uncommitted | TrustRx only; stage an explicit allowlist and preserve unrelated local work |
+| GitHub CLI | PR #2 state and remote branch data read successfully | New PR/merge writes require passing review and acceptance gates |
 | PowerShell / Node.js / Python | Local reads, edits, compilation, tests and archive helpers | Project/permitted temporary files; no permission bypass |
-| npm / TypeScript | Locked compiler/types recovered from checksum-matched cache | Full clean install/security scan not established by this recovery |
-| PostgreSQL 18 / node-postgres | Isolated local harness attempted | New synthetic cluster only; initdb blocked; no DATABASE_URL or existing database |
+| npm / TypeScript | Existing locked dependencies used for passing tests and typecheck; no install performed in this batch | Full clean install/security scan not rerun here |
+| PostgreSQL 18 / node-postgres | Expanded isolated local integration suite passed (12 scenarios) | New synthetic cluster only; no DATABASE_URL or existing database |
 | Google Drive connector | Create/update/readback verified | Existing TrustRx folder and identified knowledge/status/vault records; preserve history |
 | Lovable connector | Read-only reference-project source inspection | No edits, deployment or second implementation |
 | Primary-source web retrieval | Product and standards research | Public material; preserve provenance, rights and temporal limits |
-| Chrome/Edge/design inspector | Local rendering attempted | Inspector launch failed; no complete rendered acceptance |
+| Browser/design inspector | Static preview rendered at 1440/768/390; core demo controls exercised | Full contrast, screen-reader and taste acceptance still open |
 | Scoped review agents | Read-only implementation/security review | Selected diff only; no secrets, production access, deployment or outreach |
 | Vercel | Tools available; not used for deployment in this batch | Verify actual team/project/environment, costs, data boundary and rollback before use |
 | GCP | Candidate only; no project/account accessed | Justify services, project/region, cost and authority before activation |

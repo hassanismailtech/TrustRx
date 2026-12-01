@@ -36,3 +36,12 @@ Track unweighted requirement/gate percentages in [PROGRESS.md](PROGRESS.md) and
 prepare review units using [PR_PREPARATION.md](PR_PREPARATION.md).
 The [shared implementation authority](IMPLEMENTATION_AUTHORITY.md) maps owning
 records and the required updates when design, routes, flows or contracts change.
+
+## Public entry and AI direction — 1 December 2026
+
+D009 implements the founder-directed Vercel entry surface from repository apps,
+with console, Lite, AI/intelligence, company, docs/community and releases routes.
+The original LLM-powered low-connectivity surveillance mission is explicit in
+PRODUCT_CONTRACT.md and AI_SURVEILLANCE_CONTRACT.md. The public workflow explorer
+is deterministic synthetic explanation, not inference. Production promotion is
+separate from a tested configuration/build.
