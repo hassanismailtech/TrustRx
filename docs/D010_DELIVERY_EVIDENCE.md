@@ -41,10 +41,10 @@ a resolved result. No screen-reader testing was performed.
 The branch `feat/surveillance-playground-d010` is based at `329ed8c`; feature
 commit `857d53b` and follow-up accessibility fix `64739e4` are pushed, and draft
 PR #4 targets `main`. Branch creation succeeded without changing ACLs. All five
-check contexts passed on `2e93aa5`: Node 22, production dependency audit,
-synthetic PostgreSQL workflow, Vercel and Vercel Preview Comments. A
-status-only follow-up is being prepared and will trigger another CI run. The PR
-has not been merged and no deployment has occurred.
+check contexts passed on `2e93aa5` and again on `e64cb17`: Node 22, production
+dependency audit, synthetic PostgreSQL workflow, Vercel and Vercel Preview
+Comments. This evidence update is documentation-only and will trigger another
+CI run. The PR has not been merged and no deployment has occurred.
 `.gitignore` and four controlled planning documents remain excluded. Independent
 read-only source review found no significant issue. Full
 assistive-technology/contrast acceptance and operational model/data gates remain

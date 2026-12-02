@@ -9,9 +9,9 @@ Vercel checks passed on `a09ec91` before merge.
 
 D010 is a separate candidate on `feat/surveillance-playground-d010`, based at
 `329ed8c`. Feature commit `857d53b` and accessibility fix `64739e4` are pushed;
-draft PR #4 targets `main`. All five check contexts passed on `2e93aa5` (Node
+draft PR #4 targets `main`. All five check contexts passed on `e64cb17` (Node
 22, dependency audit, PostgreSQL, Vercel and Vercel Preview Comments). This
-status-only follow-up will trigger another CI run; formal review remains open.
+documentation update will trigger another CI run; formal review remains open.
 The `.gitignore` edit and
 four controlled planning documents remain outside the public allowlist. PR #4
 is not merged; production deployment authority is not implied.
