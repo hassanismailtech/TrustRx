@@ -62,7 +62,7 @@ PR #3. D010 is a separate local candidate.
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
 | Git staging | D009 merged through PR #3; D010 commit `857d53b` is pushed and tracked by draft PR #4 | `.gitignore` and four controlled planning documents remain excluded |
-| Remote PR CI | PR #3 checks passed on `a09ec91`; PR #4 preview passed at creation | On head `64739e4`, Node 22, dependency audit and PostgreSQL checks were pending; Vercel status was still transitioning |
+| Remote PR CI | PR #3 passed on `a09ec91`; all five PR #4 check contexts passed on `2e93aa5` | A status-only follow-up will trigger another CI run; formal review remains open |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
@@ -112,9 +112,10 @@ other browser error observed. The independent read-only source review found no
 significant issue. Full assistive-technology/contrast acceptance and operational
 model/data gates remain open.
 
-At the last status query on `64739e4`, Node 22, dependency audit and PostgreSQL
-checks were pending; the Vercel rollup was still transitioning (the earlier PR
-preview had passed). Formal independent GitHub review and full
+All five PR #4 check contexts passed on `2e93aa5`: Node 22, production
+dependency audit, synthetic PostgreSQL workflow, Vercel and Vercel Preview
+Comments. A status-only follow-up is being prepared; its commit will trigger a
+fresh CI run. Formal independent GitHub review and full
 assistive-technology/contrast acceptance are also outstanding. Drive connector
 unavailable; canonical master/knowledge/status/Obsidian sync not performed.
 [D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md) is the local resume
