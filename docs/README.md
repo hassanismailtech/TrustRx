@@ -59,3 +59,5 @@ Read the [AI surveillance contract](AI_SURVEILLANCE_CONTRACT.md),
 [design references](DESIGN_REFERENCES.md) and
 [delivery evidence](D009_DELIVERY_EVIDENCE.md). The public static build connects
 the product family; it does not enable model inference or private evaluation APIs.
+
+D010 adds the public surveillance/playground iteration; see [delivery evidence](D010_DELIVERY_EVIDENCE.md) and [Natural Earth notice](notices/NATURAL_EARTH.md).

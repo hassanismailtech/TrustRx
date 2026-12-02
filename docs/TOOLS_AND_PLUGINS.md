@@ -43,3 +43,7 @@ exact service/account/project/environment/region, actions/data/retention/egress,
 cost/quota, access evidence, migration/exit, rollback, owner and review date.
 No provider is mandatory because a connector exists. No paid resource, account
 change, deployment or extra permission is implied. Never record secrets here.
+
+## D010 — 2 December 2026
+
+Local Node/npm/Git/browser CDP used for public shell/playground; official NCDC/Africa CDC/WHO pages fetched read-only for source entry points and terminology. No new dependency, data-feed ingestion, newsletter vendor, model, paid resource or cloud activation. Drive connector currently unavailable; local continuity checkpoint will be explicit.

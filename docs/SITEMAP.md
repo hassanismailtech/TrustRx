@@ -44,3 +44,10 @@ Deployment redirects/canonical domains need a separate verified hosting decision
 Vercel now builds the public-only apps into build/web. Its runtime capability
 JSON says consoleAvailable:false; it does not publish the evaluation API. The
 root company entry leads to all product surfaces and the console returns to it.
+
+## D010 routes/modes — 2 December 2026
+
+/newsletter: planned briefing scope and explicit mailto subscription request. /intelligence: synthetic filterable zone matrix/trend, disease catalogue and official sources. /ai: aggregation, detection, forecasting/preparedness and LLM boundaries.
+/console/#overview and #map: browser-memory analytics when runtime explicitly reports public_website; #report adds fixed synthetic observations; #queue starts demo review; #export downloads synthetic JSON. Connected local evaluation retains its authenticated API and existing map/export limitations. Runtime fetch/authentication failure never selects a demo fallback.
+
+D010 map context: /intelligence and public /console/#map also provide a local Natural Earth country selector. No live case or risk layer is attached.

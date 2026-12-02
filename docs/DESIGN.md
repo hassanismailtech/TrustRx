@@ -180,3 +180,8 @@ Maintain separate public storytelling and quieter operational-console density.
 Shared product identity does not require saturated operational status chrome.
 Verify the static build, 1440/768/390 reflow, navigation, task controls, focus and
 reduced motion. Full assistive-technology and taste acceptance remains separate.
+
+## D010 alignment and interaction repair
+
+One 1200px content width, 32px desktop/24px tablet/20px mobile gutters aligns header, content and footer. CSS-drawn caret, native details menu, Escape/outside-close and visible focus. Remove rotated workspace and overflowing decorative background. Slightly brighter cobalt/teal/coral accents retain the established identity.
+Analytical data colour encodes a labelled rule flag; a fictional zone matrix is explicitly not a geographic map. Trend counts, totals and rule explanation derive from one shared deterministic data model. Desktop analytical pair collapses on phone. Public memory-only console displays mode/retention limits persistently.

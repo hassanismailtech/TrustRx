@@ -42,3 +42,11 @@ No accuracy, real-time detection, clinical benefit or population impact is claim
 without task-specific dated evidence. A deterministic website demonstration is
 not model inference. HCS may attest integrity/order of an approved commitment;
 it cannot attest that an LLM statement or reported outbreak is clinically true.
+
+## D010 — Analytical intelligence beyond LLMs
+
+The scope includes permissioned aggregate surveillance, temporal anomaly screening, spatial cluster investigation, forecasts and preparedness decision support. These complement LLM extraction and grounded review summaries. The public playground implements only deterministic aggregation and an arbitrary transparent threshold over fictional zones/demo periods. It has no geographic model or predictive capability.
+
+Before operational use: define target/outcome/horizon; inspect missingness, case definitions, duplicates, coverage and reporting delays; select licensed boundaries and privacy-safe aggregation; compare seasonal/rule baselines; use temporal and geographic holdouts; assess calibration, sensitivity, false alerts and lead time; show intervals/model versions; monitor drift and reviewer burden. Never translate a suspected cluster into a confirmed outbreak or autonomous response.
+
+The D010 contextual Africa map uses public-domain country outlines, with no counts or geographic risk layer. The heat matrix remains fictional.

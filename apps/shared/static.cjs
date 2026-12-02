@@ -4,6 +4,10 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '../..');
 const DOCS = new Set(['PRODUCT_PLAN.md', 'SITEMAP.md', 'TOOLS_AND_PLUGINS.md', 'ASSURANCE.md', 'PLATFORM_BLUEPRINT.md', 'TECHNICAL_PRD.md', 'DESIGN.md', 'DESIGN_REFERENCES.md', 'IMPLEMENTATION_PLAN.md', 'AI_OPERATING_MODEL.md', 'AI_SURVEILLANCE_CONTRACT.md', 'ECOSYSTEM_DECISIONS.md', 'EVALUATION_QUICKSTART.md']);
 const ASSETS = new Map([
+  ['/assets/africa-basemap.js', ['apps/shared/africa-basemap.js', 'text/javascript']],
+  ['/assets/surveillance-demo.js', ['apps/shared/surveillance-demo.js', 'text/javascript']],
+  ['/assets/demo-ui.js', ['apps/shared/demo-ui.js', 'text/javascript']],
+  ['/assets/surveillance-pages.js', ['apps/web/public/surveillance-pages.js', 'text/javascript']],
   ['/assets/site.css', ['apps/web/public/site.css', 'text/css']],
   ['/assets/site.js', ['apps/web/public/site.js', 'text/javascript']],
   ['/assets/product-pages.js', ['apps/web/public/product-pages.js', 'text/javascript']],
@@ -11,7 +15,7 @@ const ASSETS = new Map([
   ['/assets/console.js', ['apps/console/console.js', 'text/javascript']],
   ['/assets/console.css', ['apps/console/console.css', 'text/css']],
 ]);
-const PAGES = new Set(['/', '/platform', '/lite', '/ai', '/company', '/releases', '/intelligence', '/developers', '/community', '/download', '/docs', '/about', '/contact', '/privacy', '/terms']);
+const PAGES = new Set(['/', '/platform', '/lite', '/ai', '/company', '/releases', '/intelligence', '/developers', '/community', '/download', '/docs', '/about', '/contact', '/privacy', '/terms', '/newsletter']);
 function secureHeaders(response, privateResponse = false) {
   response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   response.setHeader('X-Content-Type-Options', 'nosniff');

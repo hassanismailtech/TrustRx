@@ -63,3 +63,7 @@ model context, human decisions and integrity commitments stay distinct.
 The Vercel entry build is static public content plus the console shell; it excludes
 local PostgreSQL, evaluation sessions, provider secrets and private API handlers.
 Cloud API/auth/backend hosting is a separate decision, not inferred from that build.
+
+## D010 public playground boundary
+
+apps/shared/surveillance-demo.js is a pure synthetic model (seed, validated additions, aggregation, bounded review, JSON snapshot). demo-ui.js renders it independently of private API. Console starts it only for explicit public_website/consoleAvailable:false metadata; failed service/authentication never falls back. No persistence, cookies, geolocation, model calls, source ingestion or external messaging are introduced. Production evaluation remains separate.

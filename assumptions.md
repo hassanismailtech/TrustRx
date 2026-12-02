@@ -14,3 +14,5 @@ Date: 1 December 2026. These are not validated facts. Each material decision has
 | [D008](docs/decisions/D008/assumptions.md) | One cluster-owned secret, explicit cleanup ownership and lossless cursor timestamps satisfy the disposable evaluation boundary. | Failure injection plus real-DB API recreation and precise pagination before promotion. |
 
 - [D009 assumptions: Vercel boundary, references and non-inference demo](docs/decisions/D009/assumptions.md).
+
+- [D010 assumptions](docs/decisions/D010/assumptions.md).

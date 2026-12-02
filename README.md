@@ -107,3 +107,7 @@ The [AI surveillance contract](docs/AI_SURVEILLANCE_CONTRACT.md) preserves the
 originating vision; [design references](docs/DESIGN_REFERENCES.md) distinguish
 inspected references from pending competitor captures. See the
 [D009 evidence](docs/D009_DELIVERY_EVIDENCE.md) for verification and open gates.
+
+## Surveillance playground
+
+The public /console/ now supports an isolated, browser-memory synthetic playground: add an example, start demo review, filter condition/zone trends and export labelled JSON. Refresh/reset discards changes. It is distinct from the connected PostgreSQL evaluation. /intelligence restores disease/source coverage; /ai includes the predictive analytics roadmap; /newsletter opens a subscription-request draft. No live feed, geographic heatmap, trained forecast or newsletter provider is enabled. LinkedIn: https://www.linkedin.com/showcase/trust-rx
