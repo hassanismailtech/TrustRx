@@ -24,13 +24,27 @@ closed with Escape. This run logged one missing `/favicon.ico` (404) and no othe
 browser error. Earlier viewport measurements and the full four-width journey
 remain in [browser-checks.json](evidence/D010/browser-checks.json).
 
+Lighthouse found and prompted two semantic fixes: the header brand now derives
+its accessible name from visible text, and the synthetic analytics sections use
+sequential `h2` headings. A follow-up build-level regression test covers both.
+After those fixes, Lighthouse reported accessibility 100 on desktop and mobile
+homepage runs and on the mobile console run. The console is intentionally
+`noindex`; its SEO score is not a release target. Lighthouse still reports a
+missing `/favicon.ico` (404). One desktop homepage run reported CLS 0.519; a
+layout-shift observer at 485 CSS pixels attributed a 0.78 shift to the footer
+moving as client-rendered page content mounted. A later warm mobile run did not
+reproduce the CLS, so treat initial-load stability as an open issue rather than
+a resolved result. No screen-reader testing was performed.
+
 ## Final D010 delivery state — 2 December 2026
 
-The branch `feat/surveillance-playground-d010` is based at `329ed8c` and commit
-`857d53b` is pushed; draft PR #4 targets `main`. Branch creation succeeded
-without changing ACLs. At PR creation, Vercel preview passed while Node 22,
-dependency audit and PostgreSQL checks were pending. The PR has not been merged
-and no deployment has occurred.
+The branch `feat/surveillance-playground-d010` is based at `329ed8c`; feature
+commit `857d53b` and follow-up accessibility fix `64739e4` are pushed, and draft
+PR #4 targets `main`. Branch creation succeeded without changing ACLs. At the
+last status query on `64739e4`, Node 22, dependency audit and PostgreSQL checks
+were pending; the Vercel rollup was still transitioning, although the initial
+PR preview had passed. The PR has not been merged and no deployment has
+occurred.
 `.gitignore` and four controlled planning documents remain excluded. Independent
 read-only source review found no significant issue. Full
 assistive-technology/contrast acceptance and operational model/data gates remain

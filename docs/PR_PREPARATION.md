@@ -8,11 +8,12 @@ was later merged at `329ed8c`. Node 22, production dependency, PostgreSQL and
 Vercel checks passed on `a09ec91` before merge.
 
 D010 is a separate candidate on `feat/surveillance-playground-d010`, based at
-`329ed8c`. Commit `857d53b` is pushed and draft PR #4 targets `main`. Vercel
-preview passed; Node 22, dependency audit and PostgreSQL checks were pending at
-PR creation. The `.gitignore` edit and four controlled planning documents remain
-outside the public allowlist. PR #4 is not merged; production deployment
-authority is not implied.
+`329ed8c`. Feature commit `857d53b` and accessibility fix `64739e4` are pushed;
+draft PR #4 targets `main`. At the latest query, Node 22, dependency audit and
+PostgreSQL checks were pending and the Vercel rollup was transitioning; the
+initial preview had passed. The `.gitignore` edit and
+four controlled planning documents remain outside the public allowlist. PR #4
+is not merged; production deployment authority is not implied.
 
 ## Current status
 
@@ -71,7 +72,22 @@ See [PROGRESS.md](PROGRESS.md) for explicit percentages and denominators.
 
 ## D010 candidate
 
-Public shell alignment, corrected LinkedIn, analytical/disease pages, public-memory console, Natural Earth notice and regression/browser evidence form one coherent candidate. 92 tests/types/static build/whitespace and bounded source/browser review pass; no accepted release claim. Commit `857d53b` is pushed on `feat/surveillance-playground-d010` for draft PR #4. Preserve pre-existing `.gitignore` and four controlled documents outside the public allowlist. Source changes are limited to README, apps/console, apps/shared, apps/web/public; related public docs, D010 decision pair, notices/evidence and test/surveillance-demo.test.js. No database migration or dependency changes. PR #4 is not merged; no deployment.
+Public shell alignment, corrected LinkedIn, analytical/disease pages, public-memory
+console, Natural Earth notice and regression/browser evidence form one coherent
+candidate. `npm test` (92 passed), typecheck, static build, whitespace and
+bounded source/browser review pass; no accepted release claim. Commit `857d53b`
+is pushed on `feat/surveillance-playground-d010` for draft PR #4. Preserve
+pre-existing `.gitignore` and four controlled documents outside the public
+allowlist. Source changes are limited to README, apps/console, apps/shared,
+apps/web/public; related public docs, D010 decision pair, notices/evidence and
+`test/public-web-build.test.js` / `test/surveillance-demo.test.js`. No database
+migration or dependency changes. PR #4 is not merged; no deployment.
+
+Follow-up commit `64739e4` fixes the Lighthouse accessible-name and heading-order
+findings and adds regression assertions. Homepage and mobile-console Lighthouse
+accessibility scores are 100 after the fixes; full screen-reader testing remains
+open. The missing favicon 404 and intermittent high initial CLS are documented
+in [D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md).
 
 The branch was created locally without changing ACLs. Current preview verification
 and remaining gates are recorded in

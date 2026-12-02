@@ -62,7 +62,7 @@ PR #3. D010 is a separate local candidate.
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
 | Git staging | D009 merged through PR #3; D010 commit `857d53b` is pushed and tracked by draft PR #4 | `.gitignore` and four controlled planning documents remain excluded |
-| Remote PR CI | PR #3 checks passed on `a09ec91`; PR #4 Vercel preview passed | PR #4 Node 22, dependency audit and PostgreSQL checks are pending |
+| Remote PR CI | PR #3 checks passed on `a09ec91`; PR #4 preview passed at creation | On head `64739e4`, Node 22, dependency audit and PostgreSQL checks were pending; Vercel status was still transitioning |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
@@ -99,10 +99,10 @@ Independent source review found no blocking mode/input/export issue; rendered ta
 ## Final D010 delivery state — 2 December 2026
 
 The D010 feature branch `feat/surveillance-playground-d010` is based on
-`329ed8c`; commit `857d53b` is pushed and draft PR #4 targets `main`. Branch
-creation succeeded without changing ACLs. `.gitignore` and four controlled
-planning documents remain excluded. PR #4 has not been merged, and no
-deployment has occurred.
+`329ed8c`; feature commit `857d53b` and accessibility fix `64739e4` are pushed,
+and draft PR #4 targets `main`. Branch creation succeeded without changing
+ACLs. `.gitignore` and four controlled planning documents remain excluded. PR
+#4 has not been merged, and no deployment has occurred.
 
 The prior four-viewport evidence is in [browser-checks.json](evidence/D010/browser-checks.json).
 A current local-preview rerun at 485 CSS pixels verified the public-only
@@ -112,9 +112,17 @@ other browser error observed. The independent read-only source review found no
 significant issue. Full assistive-technology/contrast acceptance and operational
 model/data gates remain open.
 
-At PR creation, Vercel preview passed; Node 22, dependency audit and PostgreSQL
-checks were pending. Formal independent GitHub review and full
+At the last status query on `64739e4`, Node 22, dependency audit and PostgreSQL
+checks were pending; the Vercel rollup was still transitioning (the earlier PR
+preview had passed). Formal independent GitHub review and full
 assistive-technology/contrast acceptance are also outstanding. Drive connector
 unavailable; canonical master/knowledge/status/Obsidian sync not performed.
 [D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md) is the local resume
 checkpoint, not a replacement governing master.
+
+Lighthouse now reports accessibility 100 for homepage desktop/mobile and mobile
+console after fixing the brand name and heading hierarchy. Full screen-reader
+testing remains open. Missing `/favicon.ico` still causes a 404, and one cold
+homepage audit reported CLS 0.519 from client-rendered content moving the
+footer; a warm rerun did not reproduce it. This is recorded as unresolved
+initial-load stability, not a pass.
