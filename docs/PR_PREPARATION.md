@@ -1,17 +1,17 @@
 # TrustRx commit stages and PR preparation
 
-## Current candidate — 2 December 2026
+## D009 merged candidate — 2 December 2026
 
-PR #2 is merged at `37031aa`. The public-safe candidate is committed as `433e914`
-on `feat/public-entry-d009`, based on fetched `origin/main`, and pushed. Draft
-PR #3 is open; Node 22, production dependency, PostgreSQL and Vercel checks
-passed on `a09ec91`.
-Local tests pass: 89 unit/contract/HTTP tests, 12 real-DB integration scenarios,
-typecheck, static website build and whitespace check. Rendered responsive/task
-checks pass; full accessibility and formal PR review remain open. Independent
-read-only candidate review found no significant issue. `.gitignore` and the four
-controlled planning documents remain outside the PR. No production deployment
-authority is implied.
+PR #2 is merged at `37031aa`. The D009 public-safe candidate was committed as
+`433e914` on `feat/public-entry-d009`, based on fetched `origin/main`, and PR #3
+was later merged at `329ed8c`. Node 22, production dependency, PostgreSQL and
+Vercel checks passed on `a09ec91` before merge.
+
+D010 is a separate, uncommitted local candidate on
+`feat/surveillance-playground-d010`, based at `329ed8c`. The `.gitignore` edit
+and four controlled planning documents remain outside the public allowlist.
+No D010 push, PR, merge or deployment has occurred; production deployment
+authority is not implied.
 
 ## Current status
 
@@ -67,3 +67,13 @@ Use product-focused names and factual authorship; do not invent contributors.
 Mandatory dependency notices remain.
 
 See [PROGRESS.md](PROGRESS.md) for explicit percentages and denominators.
+
+## D010 candidate
+
+Public shell alignment, corrected LinkedIn, analytical/disease pages, public-memory console, Natural Earth notice and regression/browser evidence form one coherent candidate. 92 tests/types/static build/whitespace and bounded source/browser review pass; no accepted release claim. The local feature branch exists, and the reviewed public-safe files are staged but not committed. Preserve pre-existing `.gitignore` and four untracked controlled documents. Source changes are limited to README, apps/console, apps/shared, apps/web/public; related public docs, D010 decision pair, notices/evidence and test/surveillance-demo.test.js. No database migration or dependency changes. No merge/deploy.
+
+The D010 branch was subsequently created locally without changing ACLs. The
+candidate is still uncommitted and has no remote branch or PR. Current local
+preview verification and exact remaining gates are recorded in
+[D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md). Use a positive
+file/hunk allowlist; do not stage `.gitignore` or the four controlled documents.

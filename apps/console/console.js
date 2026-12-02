@@ -5,7 +5,7 @@ const label = (value) => String(value).replaceAll('_', ' ').replace(/^./, (c) =>
 const dateLabel = (value) => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 const key = new URLSearchParams(location.hash.slice(1)).get('evaluation');
 if (/^[a-f0-9]{64}$/.test(key || '')) { sessionStorage.setItem('trustrx-evaluation-key', key); history.replaceState(null, '', '/console/#overview'); }
-let session = null; let runtime = null; let viewGeneration = 0; let receipt = null;
+let publicPlayground = false; let session = null; let runtime = null; let viewGeneration = 0; let receipt = null;
 const headings = (section, title, description, action = '') => `<div class="workspace-heading"><div><span class="eyebrow">${section}</span><h1>${title}</h1><p>${description}</p></div>${action}</div>`;
 const status = (state) => `<span class="status ${state === 'under_review' ? 'review' : ''}">${escaped(label(state))}</span>`;
 const unavailable = (title, message, action = '') => `<div class="panel"><div class="empty"><h3>${title}</h3><p>${message}</p>${action}</div></div>`;
@@ -107,9 +107,10 @@ async function render() {
   } catch (error) { if (generation === viewGeneration) showFailure(error); }
 }
 document.querySelector('#sign-out').addEventListener('click', async () => { try { await api('/api/evaluation/logout', { method: 'POST', body: {} }); session = null; receipt = null; updateSessionUi(); await showLogin(); } catch (error) { showFailure(error); } });
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => { if(!publicPlayground) render(); });
 (async () => { try {
   runtime = await api('/api/public/runtime');
+  if(runtime.mode === 'public_website' && runtime.consoleAvailable === false){ publicPlayground = true; window.startTrustRxPlayground(); return; }
   if (runtime.consoleAvailable) {
     session = await api('/api/v1/session');
     document.querySelector('#connection').textContent = 'Local service connected';

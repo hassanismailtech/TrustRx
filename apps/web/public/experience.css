@@ -7,3 +7,79 @@
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){.journey-demo{animation-name:enter-signal}}
 .signal-hero{overflow:clip}
 @media(min-width:701px) and (max-width:1000px){.hero-copy h1{font-size:clamp(2.6rem,5.3vw,3.2rem)}}
+
+/* D010: align the public shell and make navigation deterministic. */
+.web-experience{--page-gutter:32px;--page-width:1200px;--brand:#2463eb;--brand-dark:#174bc2}
+.web-experience .site-header{width:min(calc(100% - 2*var(--page-gutter)),var(--page-width));max-width:none;margin-inline:auto;padding:0;min-height:88px;height:auto;gap:28px}
+.web-experience .site-header nav{align-items:center;gap:24px}
+.web-experience .site-header nav>a,.product-menu summary{display:inline-flex;align-items:center;min-height:44px;line-height:1.25}
+.product-menu summary{gap:8px;padding:12px 0}
+.product-menu summary:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin:0 2px}
+.product-menu[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.product-menu>div{top:calc(100% + 4px);left:-16px;border:1px solid #dce5f0;z-index:20}
+.web-experience .signal-hero{width:min(calc(100% - 2*var(--page-gutter)),var(--page-width));max-width:none;padding:64px 0 72px;gap:48px;overflow:visible}
+.hero-colour{inset:12px 0 20px 30%;transform:none;opacity:.95;background:radial-gradient(ellipse at 95% 5%,#ffc8a4 0%,transparent 50%),radial-gradient(ellipse at 75% 85%,#69d6ca 0%,transparent 50%),linear-gradient(120deg,#edf4ff,#a9c9ff 68%,#c1b3f5)}
+.journey-demo{transform:none}
+@media(prefers-reduced-motion:no-preference){.journey-demo{animation-name:enter-signal}}
+.web-experience .product-paths,.web-experience .field-section,.web-experience .ai-story,.web-experience .open-story,.web-experience .closing-story,.web-experience .product-intro,.web-experience .product-content,.home-surveillance,.surveillance-section,.disease-catalogue{width:min(calc(100% - 2*var(--page-gutter)),var(--page-width));max-width:none;margin-inline:auto}
+.web-experience .section,.web-experience .page-hero,.web-experience .doc-layout{width:min(calc(100% - 2*var(--page-gutter)),var(--page-width));max-width:none;margin-inline:auto;padding-inline:0}
+.web-experience .product-paths{gap:20px}
+.web-experience .closing-story{padding:40px}
+.web-experience .site-footer{padding:48px max(var(--page-gutter),calc((100% - var(--page-width))/2)) 24px;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+.web-experience .site-footer>div{min-width:0}
+.web-experience .site-footer .brand{font-size:1.6rem;line-height:1.25;min-height:34px}
+.web-experience .site-footer h2{line-height:1.5;margin:5px 0 16px;font-size:.88rem}
+.web-experience .site-footer a:not(.brand){font-size:.85rem;line-height:1.5;margin:0;padding:7px 0;min-height:36px}
+.web-experience .footer-note{margin:0;padding-top:24px}
+.home-surveillance,.surveillance-section,.disease-catalogue{padding-block:52px}
+.home-surveillance{border-top:1px solid #dde7f1;border-bottom:1px solid #dde7f1}
+.home-surveillance>p{max-width:760px}
+.disease-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.disease-grid article{padding:20px 0;border-top:2px solid #adc6f3}
+.disease-grid h3{font-size:1.1rem;margin-bottom:10px}
+.disease-grid p,.disease-grid a{font-size:.87rem}
+.disease-grid p{min-height:3em;color:#52647b}
+.source-links{display:flex;flex-wrap:wrap;gap:16px 28px;margin:24px 0}
+.source-links a{padding:10px 0;min-height:44px}
+.capability-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.capability-steps article{border-top:2px solid #aacaf5;padding-top:24px}
+.capability-steps article>span{font-size:.82rem;color:#185aab}
+.capability-steps h2{font-size:1.8rem;margin-top:14px}
+@media(max-width:1000px){
+.web-experience{--page-gutter:24px}
+.web-experience .site-header{flex-wrap:wrap;gap:8px 20px;padding-block:18px}
+.web-experience .site-header>.button{margin-left:auto}
+.web-experience .site-header nav{order:3;width:100%;justify-content:space-between;margin-left:0;gap:12px;flex-wrap:wrap}
+.web-experience .signal-hero{grid-template-columns:1fr;gap:32px;padding-block:40px}
+.hero-copy{max-width:700px}.hero-copy h1{font-size:clamp(3rem,6.5vw,4.4rem)}
+.hero-colour{inset:35% 0 12px 0;border-radius:30px}
+.journey-demo{width:100%;max-width:700px;justify-self:center}
+.disease-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.web-experience .site-footer{grid-template-columns:repeat(3,minmax(0,1fr))}
+.web-experience .site-footer>div:first-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+.web-experience{--page-gutter:20px}
+.web-experience .site-header{min-height:0}
+.web-experience .site-header nav{display:grid;grid-template-columns:repeat(5,auto);align-items:center;gap:4px}
+.web-experience .site-header nav>a,.product-menu summary{font-size:.72rem;white-space:nowrap}
+.web-experience .brand{font-size:1.4rem}
+.web-experience .site-header>.button{font-size:.76rem}
+.product-menu>div{left:0;min-width:230px;max-width:calc(100vw - 40px)}
+.web-experience .signal-hero{display:grid;padding-block:36px;overflow:visible}
+.hero-copy h1{font-size:clamp(2.6rem,10vw,3.4rem)}
+.web-experience .product-paths{gap:12px}
+.web-experience .closing-story{padding:28px 20px}
+.web-experience .site-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.web-experience .site-footer>div:first-child{grid-column:1/-1}
+.web-experience .site-footer>div:last-of-type{grid-column:1/-1}
+.web-experience .site-footer a:not(.brand){min-height:40px}
+.disease-grid,.capability-steps{grid-template-columns:1fr;gap:24px}
+.home-surveillance,.surveillance-section,.disease-catalogue{padding-block:36px}
+.disease-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.disease-grid h3{font-size:1rem}.disease-grid p{font-size:.8rem;min-height:0}
+}
+@media(max-width:360px){.web-experience .site-header nav{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 18px}.web-experience .site-header>.button{font-size:.7rem;padding:10px}.disease-grid{grid-template-columns:1fr}}
+
+@media(max-width:700px){.lite-scene{flex-direction:column;gap:20px;min-height:0;padding:24px}.phone-surface{transform:none;width:100%;max-width:280px}.receipt-surface{transform:none;width:100%;max-width:280px;margin:0}.web-experience .site-footer{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.web-experience .site-footer>div:last-of-type{grid-column:auto}.web-experience .site-footer a:not(.brand){font-size:.78rem;overflow-wrap:anywhere}}
+@media(max-width:360px){.web-experience .site-footer{grid-template-columns:1fr 1fr}.web-experience .site-footer>div:last-of-type{grid-column:1/-1}}

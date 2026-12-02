@@ -45,3 +45,7 @@ The original LLM-powered low-connectivity surveillance mission is explicit in
 PRODUCT_CONTRACT.md and AI_SURVEILLANCE_CONTRACT.md. The public workflow explorer
 is deterministic synthetic explanation, not inference. Production promotion is
 separate from a tested configuration/build.
+
+## D010 — 2 December 2026
+
+Founder clarification restores explicit African epidemiology, disease coverage, mapping and predictive analytics beyond LLMs. Public browser-only interactions can progress independently of a real-data pilot. Source feeds, geographic disclosure, model validation and institutional action remain separately evidenced requirements. See decisions/D010/note.md.

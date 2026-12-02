@@ -242,3 +242,7 @@ threat/privacy review and measured SLOs. Assign each to requirement IDs. Expand 
 100-capability comparative register into a coverage matrix of source evidence,
 adopt/adapt/defer/reject decision and implementation/test links; do not count a
 feature-name list as a complete technical specification.
+
+## D010 clarification — 2 December 2026
+
+Existing MAP/EPI/AI requirements include temporal aggregation, geographic clustering and evaluated predictive analytics, beyond LLM summarisation. Intended disease scenarios include cholera, Lassa fever, Ebola (including Bundibugyo context), diphtheria, yellow fever, mpox and other epidemic syndromes. Disease-specific definitions and operational rules require workflow validation. The browser-only public playground is a separate synthetic mode with in-memory submit/review, analytical filters and labelled JSON export; it has no durable receipt or authority. Public-source geographic maps and forecasts remain unimplemented. Newsletter initially opens a manual subscription-request email; no automatic subscription or message delivery. No acceptance closure/denominator change implied.

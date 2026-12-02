@@ -1,0 +1,178 @@
+[
+  {
+    "width": 1440,
+    "route": "/",
+    "scroll": 1440,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 120,
+    "footerLeft": 120,
+    "consoleErrors": []
+  },
+  {
+    "width": 1440,
+    "route": "/intelligence",
+    "scroll": 1440,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 120,
+    "footerLeft": 120,
+    "consoleErrors": []
+  },
+  {
+    "width": 1440,
+    "route": "/newsletter",
+    "scroll": 1440,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 120,
+    "footerLeft": 120,
+    "consoleErrors": []
+  },
+  {
+    "width": 1440,
+    "route": "/console/#overview",
+    "scroll": 1440,
+    "h1": 1,
+    "errors": [],
+    "footerLeft": null,
+    "consoleErrors": []
+  },
+  {
+    "width": 1440,
+    "journey": "submit -> review -> analyse -> export -> reset",
+    "passed": true
+  },
+  {
+    "width": 768,
+    "route": "/",
+    "scroll": 768,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 24,
+    "footerLeft": 24,
+    "consoleErrors": []
+  },
+  {
+    "width": 768,
+    "route": "/intelligence",
+    "scroll": 768,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 24,
+    "footerLeft": 24,
+    "consoleErrors": []
+  },
+  {
+    "width": 768,
+    "route": "/newsletter",
+    "scroll": 768,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 24,
+    "footerLeft": 24,
+    "consoleErrors": []
+  },
+  {
+    "width": 768,
+    "route": "/console/#overview",
+    "scroll": 768,
+    "h1": 1,
+    "errors": [],
+    "footerLeft": null,
+    "consoleErrors": []
+  },
+  {
+    "width": 768,
+    "journey": "submit -> review -> analyse -> export -> reset",
+    "passed": true
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "scroll": 390,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 390,
+    "route": "/intelligence",
+    "scroll": 390,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 390,
+    "route": "/newsletter",
+    "scroll": 390,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 390,
+    "route": "/console/#overview",
+    "scroll": 390,
+    "h1": 1,
+    "errors": [],
+    "footerLeft": null,
+    "consoleErrors": []
+  },
+  {
+    "width": 390,
+    "journey": "submit -> review -> analyse -> export -> reset",
+    "passed": true
+  },
+  {
+    "width": 320,
+    "route": "/",
+    "scroll": 320,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 320,
+    "route": "/intelligence",
+    "scroll": 320,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 320,
+    "route": "/newsletter",
+    "scroll": 320,
+    "h1": 1,
+    "errors": [],
+    "headerLeft": 20,
+    "footerLeft": 20,
+    "consoleErrors": []
+  },
+  {
+    "width": 320,
+    "route": "/console/#overview",
+    "scroll": 320,
+    "h1": 1,
+    "errors": [],
+    "footerLeft": null,
+    "consoleErrors": []
+  },
+  {
+    "width": 320,
+    "journey": "submit -> review -> analyse -> export -> reset",
+    "passed": true
+  }
+]

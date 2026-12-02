@@ -14,3 +14,5 @@ Date: 1 December 2026. Material decisions only; public-safe. See docs/PRODUCT_PL
 | [D008](docs/decisions/D008/note.md) | Synthetic runtime lifecycle and precise queue boundaries | Narrow corrective increment; integration verification required |
 
 - [D009: public entry, restored AI vision and colourful reference-led design](docs/decisions/D009/note.md).
+
+- [D010: navigation, epidemiology and public playground](docs/decisions/D010/note.md).

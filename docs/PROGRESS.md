@@ -103,3 +103,7 @@ This counts the software PRD, not the entire commercial/research/GTM scope. No w
 public static build and rendered reflow/control evidence added.
 Denominators and accepted closure remain unchanged: 43/77 partially started,
 0/77 formally closed, 0/5 master gates closed. See D009_DELIVERY_EVIDENCE.md.
+
+## D010 checkpoint — 2 December 2026
+
+92 tests pass; browser task/reflow/menu checks pass at 1440/768/390/320. Disease catalogue, contextual Africa basemap, synthetic analytical playground and newsletter request implemented. Current 43/77 partially started (55.8%), 0/77 formally closed and 0/5 master release gates accepted remain unchanged; these are acceptance counts, not a visual-progress score.

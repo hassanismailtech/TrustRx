@@ -2,13 +2,13 @@
 Date: 1 December 2026. Owner: Hassan. Governing master: revision 0.3.
 Public delivery contract: [PRODUCT_PLAN.md](PRODUCT_PLAN.md).
 
-## Current local candidate — 2 December 2026
+## D009 merged delivery — 2 December 2026
 
-PR #2 is merged into `main` at `37031aa`. The public-safe candidate is committed
-as `433e914` on `feat/public-entry-d009` and pushed from fetched `origin/main`.
-Draft PR #3 targets `main`; Node 22, production dependency, PostgreSQL and
-Vercel checks passed on `a09ec91`. Subsequent changes are status-documentation
-only; formal review and acceptance remain open.
+PR #2 is merged into `main` at `37031aa`. The D009 public-safe candidate was
+committed as `433e914` on `feat/public-entry-d009`; PR #3 was subsequently
+merged into `main` at `329ed8c`. Node 22, production dependency, PostgreSQL and
+Vercel checks passed on `a09ec91` before that merge. The separate D010 local
+candidate is described below; it has not been pushed or opened as a PR.
 
 - Added seven lifecycle regressions and expanded real-PostgreSQL coverage for HTTP
   application recreation, receipt replay/conflict, atomic record counts and
@@ -35,7 +35,8 @@ Current [percentage tracker](PROGRESS.md) and machine-readable
 [requirement ledger](PROGRESS.json) cover 77 PRD requirements. The
 [commit/PR preparation record](PR_PREPARATION.md) separates completed artefacts,
 in-progress verification and planned work. The baseline, four incremental groups, delivery reconciliation, review fix and
-PostgreSQL CI fix are merged in PR #2. The D009/D008 candidate is in draft PR #3.
+PostgreSQL CI fix are merged in PR #2. The D009/D008 candidate was merged in
+PR #3. D010 is a separate local candidate.
 
 ## Written in this repository
 - Company website/docs/navigation in apps/web; console/report/review views in
@@ -60,8 +61,8 @@ PostgreSQL CI fix are merged in PR #2. The D009/D008 candidate is in draft PR #3
 | PostgreSQL integration | 12 passed, 0 failed/skipped | Fresh loopback-only synthetic cluster; includes D008 application recreation, receipt replay/conflict and sub-millisecond pagination |
 | Root production dependency audit | Pass at high severity; 8 low findings remain | `cross-spawn`, `ws` and `terser` compatible updates applied; low `elliptic` advisory remains in Hedera SDK dependency tree |
 | Evaluation production dependency audit | Pass; 0 vulnerabilities | Runtime dependency audit |
-| Git staging | PR #2 merged; candidate committed as `433e914`, pushed, and tracked by draft PR #3 | `.gitignore` and controlled planning files remain excluded and uncommitted |
-| Remote PR CI | Draft PR #3 checks passed on `a09ec91`, including Vercel preview | Subsequent local changes are status-documentation only; see PR #3 for live status |
+| Git staging | D009 merged through PR #3; D010 is uncommitted on `feat/surveillance-playground-d010` | `.gitignore` and four controlled planning documents remain excluded |
+| Remote PR CI | PR #3 checks passed on `a09ec91`, including Vercel preview | No D010 remote branch, PR checks or preview yet |
 | Rendered UI check | Initial pass at 1440/768/390; phone console also inspected | No horizontal overflow; first-tab skip link has visible focus; full taste/accessibility acceptance remains open |
 | Browser console/network | Pass on public-only website and console | No failed requests or page errors after runtime capability check |
 | Clean install/dependency scan | Root `npm ci` and evaluation `npm ci --prefix apps/evaluation --ignore-scripts` passed | High-severity audits pass; eight low root findings remain and licence/notices review is open |
@@ -75,8 +76,8 @@ preview is temporary and does not prove production hosting or background operati
 ## Before promotion
 1. Complete contrast, screen-reader and product-taste acceptance.
 2. Review dependency licences/notices and the remaining low-severity advisory.
-3. Complete formal independent review and required checks on draft PR #3 before
-   merge.
+3. Complete full accessibility acceptance, required remote checks and formal
+   independent review on a D010 PR before considering merge.
 4. Confirm the hosting/production side effect before any merge that can trigger
    Vercel deployment. No production deployment is authorized.
 5. Reconcile legacy public routing with new apps. No deployed URL proves it
@@ -86,3 +87,31 @@ preview is temporary and does not prove production hosting or background operati
 
 See [D009_DELIVERY_EVIDENCE.md](D009_DELIVERY_EVIDENCE.md) for the updated
 validation evidence and remaining accessibility/review gates.
+
+## D010 implementation checkpoint — 2 December 2026
+
+Corrected LinkedIn to https://www.linkedin.com/showcase/trust-rx. Public header/content/footer use a shared grid, repaired CSS carets and brighter accents. Disease catalogue restores Nigeria/African surveillance context and official NCDC/Africa CDC/WHO links. /intelligence and public console share a synthetic aggregate/threshold/trend explorer; fictional zone matrix remains distinct from public-domain Natural Earth country outlines (context only, 51 countries). /console/ now supports browser-memory submit, review, filters, JSON export and reset, while connected PostgreSQL evaluation and failures retain separate handling. /newsletter opens a reviewed mailto request, without automatic collection/subscription.
+
+Predictive analytics scope restored: aggregation/coverage, anomalies and spatial screening, calibrated forecasts, preparedness, and complementary LLM evidence work. Only deterministic demo aggregation/thresholds execute today. No live disease feed, trained forecast, official acknowledgement, messaging or newsletter provider enabled.
+
+Independent source review found no blocking mode/input/export issue; rendered task verification recorded separately. Latest starting HEAD 329ed8c includes merged PR #3; earlier D009 permission-blocker statements are historical. Existing unrelated planning files preserved. Current source sync is pending because Drive connector is unavailable in this session.
+
+## Final D010 delivery state — 2 December 2026
+
+The D010 feature branch `feat/surveillance-playground-d010` now exists locally at
+base `329ed8c`; creation succeeded without changing ACLs. The reviewed public-safe
+candidate is staged but uncommitted. `.gitignore` and four controlled
+planning documents remain excluded. No D010 push, PR, merge or deployment has
+occurred.
+
+The prior four-viewport evidence is in [browser-checks.json](evidence/D010/browser-checks.json).
+A current local-preview rerun at 485 CSS pixels verified the public-only
+browser-memory mode, submit/review/analyse/export/reset journey and Enter/Escape
+Product-menu operation. It recorded one missing `/favicon.ico` (404), with no
+other browser error observed. The independent read-only source review found no
+significant issue. Full assistive-technology/contrast acceptance and operational
+model/data gates remain open.
+
+Drive connector unavailable; canonical master/knowledge/status/Obsidian sync
+not performed. [D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md) is the
+local resume checkpoint, not a replacement governing master.
