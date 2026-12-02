@@ -12,6 +12,14 @@ test('public build connects every entry route without shipping the private runti
     assert.match(html, /product-pages\.js/);
     assert.match(html, /href="\/console\//);
   }
+  const home = await fs.readFile(path.join(result.output, 'index.html'), 'utf8');
+  const brandLink = home.match(/<a class="brand" href="\/"[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(brandLink);
+  assert.match(brandLink[0], /TrustRx/);
+  assert.doesNotMatch(brandLink[0], /\baria-label=/i);
+  const demoUi = await fs.readFile(path.join(__dirname, '../apps/shared/demo-ui.js'), 'utf8');
+  assert.match(demoUi, /<h2>Zone heat matrix<\/h2>/);
+  assert.match(demoUi, /<h2>Five-period reporting trend<\/h2>/);
   for (const [url] of ASSETS) await fs.access(path.join(result.output, url.slice(1)));
   for (const name of DOCS) await fs.access(path.join(result.output, 'docs/content', name));
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(result.output, 'runtime.json'), 'utf8')), { mode: 'public_website', consoleAvailable: false });

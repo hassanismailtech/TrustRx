@@ -11,7 +11,7 @@
 .analysis-summary strong{color:#153b66;font-size:1.15rem}
 .analysis-summary span{font-size:.85rem;color:#53647b}
 .surveillance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.surveillance-grid h3{font-size:1rem;margin-bottom:10px}
+.surveillance-grid h2{font-size:1rem;margin-bottom:10px}
 .data-caption{font-size:.8rem!important;color:#52647b;line-height:1.65}
 .zone-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .zone-cell{background:#e5f5f1;border:1px solid #9fcbbf;border-radius:7px;padding:16px;display:grid;gap:8px}
@@ -35,4 +35,4 @@
 .signal-table caption{text-align:left;padding:18px;font-size:.85rem}
 
 @media(max-width:700px){.surveillance-grid{grid-template-columns:1fr}.surveillance-filters{display:grid;grid-template-columns:1fr}.analysis-summary{display:grid}}
-.africa-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;margin-top:32px;border-top:1px solid #dbe4ef;padding-top:28px}.africa-context h3{font-size:1.1rem}.africa-context label{display:block;font-size:.85rem;margin-bottom:8px}.africa-context select{max-width:100%;min-height:44px;padding:10px;border:1px solid #b9c9dc;border-radius:6px;background:white;color:#19344f}.africa-context svg{width:100%;max-width:440px;max-height:360px;background:#f3f8fc;border-radius:8px}.africa-context path{fill:#d5e4f1;stroke:#fff;stroke-width:1}.africa-context .selected-country{fill:#097f87;stroke:#134764;stroke-width:1.5}.country-detail{font-size:.85rem;margin-top:16px;max-width:500px}@media(max-width:700px){.africa-context{grid-template-columns:1fr;gap:20px}}
+.africa-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;margin-top:32px;border-top:1px solid #dbe4ef;padding-top:28px}.africa-context h2{font-size:1.1rem}.africa-context label{display:block;font-size:.85rem;margin-bottom:8px}.africa-context select{max-width:100%;min-height:44px;padding:10px;border:1px solid #b9c9dc;border-radius:6px;background:white;color:#19344f}.africa-context svg{width:100%;max-width:440px;max-height:360px;background:#f3f8fc;border-radius:8px}.africa-context path{fill:#d5e4f1;stroke:#fff;stroke-width:1}.africa-context .selected-country{fill:#097f87;stroke:#134764;stroke-width:1.5}.country-detail{font-size:.85rem;margin-top:16px;max-width:500px}@media(max-width:700px){.africa-context{grid-template-columns:1fr;gap:20px}}
