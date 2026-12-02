@@ -26,12 +26,14 @@ remain in [browser-checks.json](evidence/D010/browser-checks.json).
 
 ## Final D010 delivery state — 2 December 2026
 
-The local branch `feat/surveillance-playground-d010` exists at base `329ed8c`;
-branch creation succeeded without changing ACLs. The reviewed candidate is
-staged but uncommitted; there is no remote branch, PR, merge or deployment.
+The branch `feat/surveillance-playground-d010` is based at `329ed8c` and commit
+`857d53b` is pushed; draft PR #4 targets `main`. Branch creation succeeded
+without changing ACLs. At PR creation, Vercel preview passed while Node 22,
+dependency audit and PostgreSQL checks were pending. The PR has not been merged
+and no deployment has occurred.
 `.gitignore` and four controlled planning documents remain excluded. Independent
 read-only source review found no significant issue. Full
 assistive-technology/contrast acceptance and operational model/data gates remain
-open. Drive connector unavailable; canonical master/knowledge/status/Obsidian
-sync not performed. This file is the local resume checkpoint, not a replacement
-governing master.
+open. Formal independent GitHub review is pending. Drive connector unavailable;
+canonical master/knowledge/status/Obsidian sync not performed. This file is the
+local resume checkpoint, not a replacement governing master.

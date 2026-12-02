@@ -7,10 +7,11 @@ PR #2 is merged at `37031aa`. The D009 public-safe candidate was committed as
 was later merged at `329ed8c`. Node 22, production dependency, PostgreSQL and
 Vercel checks passed on `a09ec91` before merge.
 
-D010 is a separate, uncommitted local candidate on
-`feat/surveillance-playground-d010`, based at `329ed8c`. The `.gitignore` edit
-and four controlled planning documents remain outside the public allowlist.
-No D010 push, PR, merge or deployment has occurred; production deployment
+D010 is a separate candidate on `feat/surveillance-playground-d010`, based at
+`329ed8c`. Commit `857d53b` is pushed and draft PR #4 targets `main`. Vercel
+preview passed; Node 22, dependency audit and PostgreSQL checks were pending at
+PR creation. The `.gitignore` edit and four controlled planning documents remain
+outside the public allowlist. PR #4 is not merged; production deployment
 authority is not implied.
 
 ## Current status
@@ -46,7 +47,7 @@ The table is historical context, not a sequence of pending branches. For future
 mixed changes, use a positive file/hunk allowlist and describe unverified stages
 as proposed rather than accepted.
 
-## Excluded from PR #3
+## Excluded from public PRs
 
 Preserve existing controlled/unrelated work without deleting or staging it:
 `docs/GTM_AND_FUNDING.md`, `docs/REGULATORY_WORKFLOW_REGISTER.md`,
@@ -57,11 +58,11 @@ positive file/hunk allowlist; never `git add .` or `git clean` for this handoff.
 
 ## PR gate and body
 
-PR #2, which carried the preceding delivery increment, is merged. PR #3 is open
-as a draft; checks passed on `a09ec91`, including the Vercel preview. Later
-changes are documentation-only. Full accessibility acceptance, formal review and
-explicit production deployment
-authority remain required before merge. No production deployment is authorized.
+PR #2 and PR #3 are merged. PR #3 checks passed on `a09ec91`, including the
+Vercel preview. PR #4 is a draft; Vercel preview passed while Node 22, dependency
+audit and PostgreSQL checks were pending. Full accessibility acceptance,
+required checks, formal review and explicit production deployment authority
+remain required before merge. No production deployment is authorized.
 
 Use product-focused names and factual authorship; do not invent contributors.
 Mandatory dependency notices remain.
@@ -70,10 +71,9 @@ See [PROGRESS.md](PROGRESS.md) for explicit percentages and denominators.
 
 ## D010 candidate
 
-Public shell alignment, corrected LinkedIn, analytical/disease pages, public-memory console, Natural Earth notice and regression/browser evidence form one coherent candidate. 92 tests/types/static build/whitespace and bounded source/browser review pass; no accepted release claim. The local feature branch exists, and the reviewed public-safe files are staged but not committed. Preserve pre-existing `.gitignore` and four untracked controlled documents. Source changes are limited to README, apps/console, apps/shared, apps/web/public; related public docs, D010 decision pair, notices/evidence and test/surveillance-demo.test.js. No database migration or dependency changes. No merge/deploy.
+Public shell alignment, corrected LinkedIn, analytical/disease pages, public-memory console, Natural Earth notice and regression/browser evidence form one coherent candidate. 92 tests/types/static build/whitespace and bounded source/browser review pass; no accepted release claim. Commit `857d53b` is pushed on `feat/surveillance-playground-d010` for draft PR #4. Preserve pre-existing `.gitignore` and four controlled documents outside the public allowlist. Source changes are limited to README, apps/console, apps/shared, apps/web/public; related public docs, D010 decision pair, notices/evidence and test/surveillance-demo.test.js. No database migration or dependency changes. PR #4 is not merged; no deployment.
 
-The D010 branch was subsequently created locally without changing ACLs. The
-candidate is still uncommitted and has no remote branch or PR. Current local
-preview verification and exact remaining gates are recorded in
+The branch was created locally without changing ACLs. Current preview verification
+and remaining gates are recorded in
 [D010_DELIVERY_EVIDENCE.md](D010_DELIVERY_EVIDENCE.md). Use a positive
 file/hunk allowlist; do not stage `.gitignore` or the four controlled documents.
